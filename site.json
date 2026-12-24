@@ -1,0 +1,114 @@
+{
+  "profile": {
+    "name": "Syarif Osa Reshky Bin Resmin",
+    "shortName": "Syarif",
+    "floorHeadline": "Hi, I'm Syarif.",
+    "floorSub1": "Chemical Process Engineering",
+    "floorSub2": "& AI Bioprocess Optimization.",
+    "floorNote": "MJIIT · UTM KUALA LUMPUR",
+    "bem": "BEM Graduate Engineer · G1271221A · Kuala Lumpur",
+    "location": "Setapak, Kuala Lumpur",
+    "phone": "011 74321619",
+    "email": "alongsyarif@gmail.com",
+    "linkedin": "http://www.linkedin.com/in/syarif-osa-reshky-resmin-0688ba11a",
+    "github": "https://github.com/alongsyarif-bot",
+    "summary": "Chemical Process Engineering graduate from Universiti Teknologi Malaysia (UTM) with practical industrial experience in chemical preparation, solution dilution (C1V1 = C2V2), GHS chemical labelling, Arduino-based UV sensing for airborne polymer microplastics, and AI-driven algae biomass optimization.",
+    "education": "Bachelor of Chemical Process Engineering with Honours — UTM Kuala Lumpur (Sept 2021–2025) | Matriculation — Kolej Matrikulasi Labuan (2018–2020)",
+    "languages": "Bahasa Melayu (Native) · English (Fluent)",
+    "reference": "Dr. Nurfatehah Wahyuny Binti Che Jusoh — Academic Advisor, MJIIT, UTM Kuala Lumpur, Jalan Sultan Yahya Petra, 54100 Kuala Lumpur"
+  },
+  "audio": {
+    "src": "./assets/ambient.mp3",
+    "defaultVolume": 0.25
+  },
+  "skills": [
+    { "category": "Chemical & Process", "items": "Chemical preparation & handling, C1V1 = C2V2 dilution, GHS labelling, process design fundamentals, technical documentation" },
+    { "category": "Instrumentation & Lab", "items": "Arduino sensor integration, UV-LED & photodiode sensing (285–320 nm), microalgae cultivation, OD & pH monitoring, nutrient analysis" },
+    { "category": "Software & Analytics", "items": "MATLAB, AutoCAD, UniSim, Simulink, Python, C++, JavaScript, Excel, Google Sheets API, ML predictive modelling" }
+  ],
+  "achievements": [
+    "Certificate of Registration of Graduate Engineer (Chemical) — BEM Reg. No. G1271221A",
+    "Dean's List Award (2022)",
+    "Malaysian University English Test (MUET) — Band 4",
+    "Occupational Safety and Health (OSH) Coordinator qualification",
+    "Certificate in Roustabout — Centre for Technology Excellence Sarawak (CENTEXS) & INTELENERGY",
+    "Certificate of Completion — International Association of Drilling Contractors (IADC)"
+  ],
+  "buttons": [
+    {
+      "id": "algaeai",
+      "label": "Algae AI",
+      "icon": "target",
+      "theme": "dark",
+      "action": "case",
+      "kicker": "RESEARCH ASSISTANT · UTM KL (2025–2026)",
+      "title": "AI-Based Algae Biomass Optimization",
+      "desc": "Investigated Desmodesmus maximus cultivation using pineapple waste as a nutrient source. Monitored OD, pH, and nutrient concentrations, and developed Python predictive models and Google Sheets dashboards for biomass and harvest-time prediction.",
+      "highlights": [
+        "Desmodesmus maximus cultivation using pineapple waste substrate",
+        "Optical density (OD), pH, and nutrient concentration monitoring",
+        "Python ML predictive modelling & Google Sheets API dashboard integration"
+      ],
+      "url": "https://algaeai.onrender.com/",
+      "urlLabel": "Launch Live Algae AI →"
+    },
+    {
+      "id": "fyp",
+      "label": "UV Sensor FYP",
+      "icon": "chart",
+      "theme": "teal",
+      "action": "case",
+      "kicker": "FINAL YEAR PROJECT · UTM KL",
+      "title": "Wavelength Response of Polymer Microplastic (Arduino UV System)",
+      "desc": "Designed, assembled, and experimentally evaluated an Arduino UNO R4 WiFi sensing system with PMS5003 particulate matter, MH-Z19B CO2, and UV-LED/photodiode optical sensing across 285–320 nm as a low-cost portable alternative for airborne microplastic screening.",
+      "highlights": [
+        "Arduino UNO R4 WiFi with wireless data acquisition",
+        "PMS5003 particulate matter & MH-Z19B CO2 air quality sensors",
+        "285–320 nm UV-LED & photodiode optical response evaluation"
+      ],
+      "url": "",
+      "urlLabel": ""
+    },
+    {
+      "id": "revlogi",
+      "label": "Revlogi Intern",
+      "icon": "vortex",
+      "theme": "vortex",
+      "action": "case",
+      "kicker": "INTERNSHIP · PUCHONG, SELANGOR (22 JUL–11 OCT 2024)",
+      "title": "Revlogi Materials Solutions Sdn Bhd",
+      "desc": "Designed GHS-compliant chemical labels (including hazardous substances like Propanol), performed chemical preparation and C1V1 = C2V2 dilutions to customer specs, and prepared formal client quotations and cost breakdowns.",
+      "highlights": [
+        "GHS-compliant chemical labelling (e.g., Propanol)",
+        "Solution dilution & chemical prep using C1V1 = C2V2",
+        "Formal quotations & cost breakdowns for sales and procurement"
+      ],
+      "url": "",
+      "urlLabel": ""
+    },
+    {
+      "id": "leadership",
+      "label": "NaSIC & Crew",
+      "icon": "coffee",
+      "theme": "amber",
+      "action": "case",
+      "kicker": "LEADERSHIP & OPERATIONS",
+      "title": "NaSIC'24 Director & McDonald's Karamunsing",
+      "desc": "Led the organizing team and external stakeholder coordination as Director of the National Sustainability Innovation Challenge (NaSIC'24) after serving as Head of Planning (NaSIC'23). Previously earned Best Seller of McCafé and highest single-day sales awards at McDonald's Karamunsing (2020–2021).",
+      "highlights": [
+        "Director — National Sustainability Innovation Challenge (NaSIC'24)",
+        "Head of Planning Department — NaSIC'23",
+        "Crew — McDonald's Karamunsing (Best Seller of McCafé & Single-Day Sales Awards)"
+      ],
+      "url": "",
+      "urlLabel": ""
+    }
+  ],
+  "jobs": [
+    { "title": "Research Assistant — UTM KL", "role": "Desmodesmus maximus & Python ML", "date": "2025–2026", "status": "UTM", "url": "#algaeai" },
+    { "title": "Internship — Revlogi Materials Solutions", "role": "GHS Labelling, C1V1=C2V2 & Quotes", "date": "Jul–Oct 2024", "status": "GHS", "url": "#revlogi" },
+    { "title": "FYP — Arduino UV Microplastic Sensor", "role": "UNO R4 WiFi, PMS5003, MH-Z19B", "date": "2024–2025", "status": "FYP", "url": "#fyp" },
+    { "title": "Director — NaSIC'24 (Head of Planning '23)", "role": "UTM Sustainability Challenge", "date": "2023–2024", "status": "Ops", "url": "#leadership" },
+    { "title": "Crew — McDonald's Karamunsing", "role": "Best Seller McCafé & Sales Awards", "date": "2020–2021", "status": "Ops", "url": "#leadership" }
+  ]
+}
