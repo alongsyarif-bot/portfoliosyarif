@@ -1,240 +1,191 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Syarif Osa Reshky Bin Resmin | Chemical Process Engineer &amp; Bioprocess AI Researcher</title>
-  <meta name="description" content="Portfolio of Syarif Osa Reshky Bin Resmin — Registered Graduate Engineer (BEM), Chemical Process Engineer, and PhD Researcher at MJIIT, UTM Kuala Lumpur." />
+  <meta name="description" content="Interactive 3D water-pool portfolio of Syarif Osa Reshky Bin Resmin — BEM Graduate Engineer, Chemical Process Engineer & PhD Researcher at MJIIT, UTM Kuala Lumpur." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
-
-  <!-- Three.js (0.158.0) & GSAP (3.15.0) via CDN -->
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollToPlugin.min.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
-  <!-- Full-screen GPGPU Water Pool Canvas -->
-  <canvas id="gl" class="pool-canvas" aria-hidden="true"></canvas>
-
-  <!-- Declarative UI Overlay -->
-  <div class="ui-shell">
-    <header class="site-header" id="header">
-      <div class="container nav-container">
-        <a href="#hero" class="brand" data-pool-target="hero">
-          <span class="brand-mark mono">SR</span>
-          <span class="brand-text">Syarif<span class="accent">.eng</span></span>
-        </a>
-
-        <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
-          <a href="#about" class="nav-link" data-pool-target="about">About</a>
-          <a href="#projects" class="nav-link" data-pool-target="projects">Projects</a>
-          <a href="#skills" class="nav-link" data-pool-target="skills">Skills</a>
-          <a href="#education" class="nav-link" data-pool-target="education">Education</a>
-          <a href="#contact" class="nav-link" data-pool-target="contact">Contact</a>
-        </nav>
-
-        <div class="nav-actions">
-          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark and light mode">
-            <span class="mono" id="theme-label">SUN</span>
-          </button>
-          <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-            <span class="mono">MENU</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main id="pool-stage">
-      <!-- Hero -->
-      <section id="hero" class="hero section" data-camera-x="0" data-camera-z="6.4">
-        <div class="container hero-grid">
-          <div class="hero-copy float-card">
-            <div class="credential-badge">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Registered Graduate Engineer — Board of Engineers Malaysia (BEM)</span>
-            </div>
-            <h1 class="hero-name">Syarif Osa Reshky <span class="nowrap">Bin Resmin</span></h1>
-            <p class="hero-title">Chemical Process Engineer <span class="divider">|</span> Bioprocess &amp; AI Researcher</p>
-            <p class="hero-location mono">Kuala Lumpur, Malaysia</p>
-            <p class="hero-tagline">
-              Bridging chemical process engineering, microalgae bioprocessing, and machine learning to optimize sustainable biomass production.
-            </p>
-            <div class="hero-cta">
-              <a href="#projects" class="btn btn-primary" data-pool-target="projects">View Projects</a>
-              <!-- Place your CV PDF at assets/Syarif_Osa_Reshky_CV.pdf -->
-              <a href="./assets/Syarif_Osa_Reshky_CV.pdf" class="btn btn-secondary" download>Download CV</a>
-              <a href="#contact" class="btn btn-ghost" data-pool-target="contact">Contact Me</a>
-            </div>
-            <div class="social-row">
-              <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href="mailto:your.email@example.com">Email</a>
-            </div>
-          </div>
-
-          <aside class="hero-card float-card" aria-label="Research Snapshot">
-            <div class="card-bar mono">pool.uniforms // live</div>
-            <div class="metric-stack">
-              <div class="metric-row"><span>Primary Strain</span><strong class="italic">Desmodesmus maximus</strong></div>
-              <div class="metric-row"><span>Affiliation</span><strong>MJIIT, UTM KL</strong></div>
-              <div class="metric-row"><span>ML Web App</span><a href="https://algaeai.onrender.com/" target="_blank" rel="noopener noreferrer" class="live-link">algaeai.onrender.com</a></div>
-              <div class="metric-row"><span>Quality Systems</span><strong>ISO 9001 · Six Sigma</strong></div>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- About -->
-      <section id="about" class="section" data-camera-x="-1.4" data-camera-z="5.8">
-        <div class="container">
-          <div class="section-header float-card">
-            <span class="kicker mono">01 / ABOUT ME</span>
-            <h2>Bioprocess Rigor Meets Applied AI</h2>
-            <p>
-              Chemical Process Engineering graduate, BEM Graduate Engineer, and PhD researcher at the Malaysia-Japan International Institute of Technology (MJIIT), Universiti Teknologi Malaysia (UTM) Kuala Lumpur — focused on <em>Desmodesmus maximus</em> cultivation, process optimization, ISO 9001:2015 / Six Sigma quality systems, and rapid Python ML prototyping.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Projects + Algae AI Metrics Strip + Filter -->
-      <section id="projects" class="section" data-camera-x="1.4" data-camera-z="5.6">
-        <div class="container">
-          <div class="section-header float-card">
-            <span class="kicker mono">02 / FEATURED PROJECTS</span>
-            <h2>Selected Engineering &amp; Research Work</h2>
-          </div>
-
-          <div class="metrics-strip float-card">
-            <div class="strip-item"><span class="strip-value mono">4</span><span class="strip-label">ML Models (RF, SVR, GB, ANN)</span></div>
-            <div class="strip-item"><span class="strip-value mono">14-Day</span><span class="strip-label">Growth &amp; Harvest Forecast</span></div>
-            <div class="strip-item"><span class="strip-value mono">OD<sub>680</sub></span><span class="strip-label">Triplicate pH, NO₃⁻ &amp; Vol</span></div>
-            <div class="strip-item"><span class="strip-value mono">Multi</span><span class="strip-label">Strains &amp; Pineapple Waste</span></div>
-          </div>
-
-          <div class="filter-bar" role="group" aria-label="Filter projects">
-            <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
-            <button type="button" class="filter-btn" data-filter="ai">AI &amp; Data</button>
-            <button type="button" class="filter-btn" data-filter="bioprocess">Bioprocess &amp; Research</button>
-            <button type="button" class="filter-btn" data-filter="operations">Operations</button>
-          </div>
-
-          <div class="projects-grid" id="projects-grid">
-            <article class="project-card float-card" data-category="ai bioprocess">
-              <span class="badge mono">LIVE · RENDER</span>
-              <h3>Smart Culture AI</h3>
-              <p>Python ML web app predicting microalgae Dry Cell Weight (DCW) and harvest timing from OD<sub>680</sub>, pH, temperature, nitrate, and volume across strains and pineapple-waste substrates.</p>
-              <a href="https://algaeai.onrender.com/" target="_blank" rel="noopener noreferrer" class="live-link">algaeai.onrender.com →</a>
-            </article>
-
-            <article class="project-card float-card" data-category="ai bioprocess">
-              <span class="badge mono">SHEETS &amp; EXCEL</span>
-              <h3>Automated Bioreactor Growth Tracking Dashboard</h3>
-              <p>Twice-weekly telemetry workbook tracking OD<sub>680</sub>, pH, nitrates, biomass yield, specific growth rates, and remaining solution volume.</p>
-            </article>
-
-            <article class="project-card float-card" data-category="bioprocess">
-              <span class="badge mono">PHD · MJIIT UTM</span>
-              <h3><em>Desmodesmus maximus</em> Cultivation &amp; Harvesting</h3>
-              <p>CO<sub>2</sub> ceramic-diffuser cultivation paired with low-energy settling and siphoning to cut centrifugation power and labor bottlenecks.</p>
-            </article>
-
-            <article class="project-card float-card" data-category="operations">
-              <span class="badge mono">OPERATIONS</span>
-              <h3>DormBrew.co</h3>
-              <p>Proposal, approval, cost control, and evening operations for the student mini-cafe at Kolej Siswa Jaya, UTM KL.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Skills -->
-      <section id="skills" class="section" data-camera-x="-0.8" data-camera-z="6.0">
-        <div class="container skills-grid">
-          <div class="skill-card float-card">
-            <h3 class="mono">Chemical &amp; Bioprocess</h3>
-            <p>Bioreactor Monitoring, Microalgae Cultivation, Mass/Energy Optimization, Troubleshooting, Settling &amp; Harvesting</p>
-          </div>
-          <div class="skill-card float-card">
-            <h3 class="mono">Quality &amp; Compliance</h3>
-            <p>ISO 9001:2015 (QMS), Six Sigma (DMAIC), Governance Risk &amp; Compliance (GRC), PDCA</p>
-          </div>
-          <div class="skill-card float-card">
-            <h3 class="mono">Data, AI &amp; Web</h3>
-            <p>Python, Machine Learning Modeling, Google Sheets / Excel Dashboards, GitHub, Render, Rapid Web Prototyping</p>
-          </div>
-          <div class="skill-card float-card">
-            <h3 class="mono">Research &amp; Docs</h3>
-            <p>EndNote, Technical Reporting, Academic Presentations, Statistical Analysis</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Education Timeline -->
-      <section id="education" class="section" data-camera-x="0.8" data-camera-z="6.0">
-        <div class="container timeline float-card">
-          <span class="kicker mono">04 / EDUCATION &amp; CERTIFICATIONS</span>
-          <div class="timeline-row"><strong>Ongoing</strong><span>PhD in Chemical / Environmental Engineering Research — MJIIT, UTM Kuala Lumpur</span></div>
-          <div class="timeline-row"><strong>Dec 2026</strong><span>Coursera Certificate — ISO 9000 / ISO 9001:2015, Six Sigma (DMAIC), GRC &amp; Cloud/Digital Transformation</span></div>
-          <div class="timeline-row"><strong>Registered</strong><span>Graduate Engineer — Board of Engineers Malaysia (BEM)</span></div>
-        </div>
-      </section>
-
-      <!-- Contact -->
-      <section id="contact" class="section" data-camera-x="0" data-camera-z="6.6">
-        <div class="container contact-wrap float-card">
-          <div>
-            <span class="kicker mono">05 / CONTACT</span>
-            <h2>Start a Conversation</h2>
-            <div class="contact-meta mono">
-              <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href="mailto:your.email@example.com">Email</a>
-            </div>
-          </div>
-          <form id="contact-form" data-email="your.email@example.com">
-            <input type="text" id="name" name="name" placeholder="Your name" required />
-            <input type="email" id="email" name="email" placeholder="you@example.com" required />
-            <textarea id="message" name="message" rows="4" placeholder="Project, research, or engineering role details..." required></textarea>
-            <button type="submit" class="btn btn-primary">Send Message</button>
-            <p id="form-status" class="form-status mono" role="status"></p>
-          </form>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span class="mono">© <span id="year">2026</span> Syarif Osa Reshky Bin Resmin</span>
-        <div class="footer-links mono">
-          <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="mailto:your.email@example.com">Email</a>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Floating "All Jobs" Drawer Widget -->
-  <div class="jobs-widget" id="jobs-widget">
-    <button type="button" class="jobs-widget-toggle" id="jobs-widget-toggle" aria-expanded="false">
-      <span class="mono">ALL JOBS</span>
-      <span class="jobs-count mono" id="jobs-count">0</span>
+  <!-- Minimal Top Bar (matches kiabai.me header) -->
+  <header class="topbar">
+    <button type="button" id="home-btn" class="brand-logo" aria-label="Return to pool view" title="Return to Pool">
+      <span class="pixel-mark">SR.</span>
     </button>
-    <aside class="jobs-widget-panel" id="jobs-widget-panel" aria-label="Completed Jobs Log">
-      <div class="jobs-panel-header">
-        <strong>Completed Work Log</strong>
-        <button type="button" id="jobs-widget-close" class="mono">✕</button>
+
+    <div class="topbar-center mono">
+      <span class="bem-pill">BEM Graduate Engineer · Kuala Lumpur</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="jobs-btn" class="pill-btn mono" aria-expanded="false">
+        <span>ALL JOBS</span>
+        <span class="count-badge" id="jobs-count">4</span>
+      </button>
+      <button type="button" id="theme-toggle" class="theme-switch" aria-label="Toggle dark and light theme" title="Toggle theme">
+        <span class="switch-thumb" id="theme-icon">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Case Study Stage (hidden in pool mode) + Framed Swimming Pool -->
+  <main class="workspace" id="workspace">
+    <!-- Left Case-Study Stage (appears when clicking About or any Project float) -->
+    <section class="case-stage" id="case-stage" aria-hidden="true">
+      <div class="case-sidebar">
+        <button type="button" id="back-to-pool" class="back-pool-btn mono">← POOL</button>
+        <div class="case-brand" id="case-brand"></div>
+        <nav class="case-tabs mono" id="case-tabs" aria-label="Case study sections"></nav>
       </div>
-      <input type="text" id="jobs-search" placeholder="Filter jobs or status..." />
-      <ul class="jobs-list" id="jobs-list"></ul>
-    </aside>
-  </div>
+      <div class="case-content" id="case-content"></div>
+    </section>
+
+    <!-- Framed Interactive Swimming Pool -->
+    <section class="pool-frame" id="pool-frame" aria-label="Interactive Bioprocess Water Pool">
+      <canvas id="gl" class="pool-canvas"></canvas>
+
+      <!-- Floating Objects Layer (positioned in pool coordinates, shrinks into right dock in case mode) -->
+      <div class="pool-objects" id="pool-objects">
+        <!-- Top-Left: Avatar / About -->
+        <button type="button" class="pool-item item-about" data-item="about" style="--x: 11%; --y: 23%; --delay: 0s;">
+          <div class="float-art avatar-art">
+            <svg viewBox="0 0 120 130" fill="none" aria-hidden="true">
+              <ellipse cx="60" cy="122" rx="28" ry="6" fill="rgba(0,0,0,0.35)"/>
+              <!-- Jacket & Shirt -->
+              <rect x="34" y="70" width="52" height="44" rx="16" fill="#1E293B"/>
+              <path d="M52 70H68V114H52V70Z" fill="#F8FAFC"/>
+              <path d="M57 74H63V102L60 107L57 102V74Z" fill="#10B981"/>
+              <!-- Head -->
+              <rect x="32" y="20" width="56" height="52" rx="24" fill="#F3C6A5"/>
+              <!-- Hair -->
+              <path d="M28 42C28 20 42 12 60 12C78 12 92 20 92 42C86 32 76 28 60 30C44 28 34 32 28 42Z" fill="#0F172A"/>
+              <!-- Glasses & Eyes -->
+              <rect x="39" y="42" width="17" height="12" rx="4" stroke="#0F172A" stroke-width="2.5" fill="rgba(255,255,255,0.2)"/>
+              <rect x="64" y="42" width="17" height="12" rx="4" stroke="#0F172A" stroke-width="2.5" fill="rgba(255,255,255,0.2)"/>
+              <line x1="56" y1="47" x2="64" y2="47" stroke="#0F172A" stroke-width="2.5"/>
+              <circle cx="47.5" cy="48" r="2.5" fill="#0F172A"/>
+              <circle cx="72.5" cy="48" r="2.5" fill="#0F172A"/>
+              <path d="M54 59Q60 64 66 59" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="item-label">About</span>
+        </button>
+
+        <!-- Hover Preview Card for About (matches Screenshot 3) -->
+        <div class="about-peek" id="about-peek" aria-hidden="true">
+          <div class="peek-avatar">
+            <span class="mono">SOR</span>
+          </div>
+          <div class="peek-meta">
+            <strong>About</strong>
+            <span class="mono">WHO I AM</span>
+          </div>
+        </div>
+
+        <!-- Top-Right: Cloud / Say Hi -->
+        <button type="button" class="pool-item item-sayhi" data-item="sayhi" style="--x: 86%; --y: 22%; --delay: 0.7s;">
+          <div class="float-art cloud-art">
+            <svg viewBox="0 0 130 90" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="cloudGrad" cx="40%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#CBD5E1"/>
+                </radialGradient>
+              </defs>
+              <path d="M34 72H96C110 72 120 62 120 49C120 37 111 27 99 26C94 14 82 6 68 6C52 6 39 17 36 32C22 33 12 43 12 55C12 65 22 72 34 72Z" fill="url(#cloudGrad)"/>
+              <path d="M52 44Q56 39 60 44" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M74 44Q78 39 82 44" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="49" cy="50" rx="4" ry="2.5" fill="#FDA4AF"/>
+              <ellipse cx="85" cy="50" rx="4" ry="2.5" fill="#FDA4AF"/>
+              <path d="M63 50Q67 54 71 50" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="item-label">Say hi</span>
+        </button>
+
+        <!-- "Leave a line on the water..." Floating Input (matches Screenshot 1) -->
+        <form class="water-message-bar" id="water-message-bar" aria-hidden="true">
+          <input type="text" id="water-message-input" maxlength="42" placeholder="Leave a line on the water..." autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+
+        <!-- Bottom Row: 4 Floating App Tiles -->
+        <button type="button" class="pool-item item-app" data-item="algaeai" style="--x: 34%; --y: 77%; --delay: 0.3s;">
+          <div class="app-tile tile-dark">
+            <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <circle cx="40" cy="40" r="22" stroke="#10B981" stroke-width="4"/>
+              <circle cx="40" cy="40" r="10" stroke="#34D399" stroke-width="3"/>
+              <line x1="40" y1="10" x2="40" y2="24" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="40" y1="56" x2="40" y2="70" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="10" y1="40" x2="24" y2="40" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="56" y1="40" x2="70" y2="40" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="40" cy="40" r="3" fill="#ECFDF5"/>
+            </svg>
+          </div>
+          <span class="item-label">Smart Culture AI</span>
+        </button>
+
+        <button type="button" class="pool-item item-app" data-item="dashboard" style="--x: 52%; --y: 77%; --delay: 1.1s;">
+          <div class="app-tile tile-teal">
+            <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <rect x="16" y="22" width="48" height="40" rx="12" fill="#0F172A"/>
+              <rect x="22" y="28" width="36" height="22" rx="6" fill="#022C22"/>
+              <path d="M27 43L35 36L42 40L52 31" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="52" cy="31" r="3" fill="#34D399"/>
+              <rect x="30" y="54" width="20" height="4" rx="2" fill="#38BDF8"/>
+            </svg>
+          </div>
+          <span class="item-label">Bioreactor Dash</span>
+        </button>
+
+        <button type="button" class="pool-item item-app" data-item="desmodesmus" style="--x: 68%; --y: 77%; --delay: 0.6s;">
+          <div class="app-tile tile-vortex">
+            <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <circle cx="40" cy="40" r="24" stroke="#2DD4BF" stroke-width="3" stroke-dasharray="6 4"/>
+              <circle cx="40" cy="40" r="16" stroke="#10B981" stroke-width="3.5" stroke-dasharray="10 5"/>
+              <circle cx="40" cy="40" r="8" fill="#059669"/>
+              <circle cx="37" cy="37" r="2.5" fill="#A7F3D0"/>
+            </svg>
+          </div>
+          <span class="item-label">Desmodesmus PhD</span>
+        </button>
+
+        <button type="button" class="pool-item item-app" data-item="dormbrew" style="--x: 86%; --y: 77%; --delay: 1.4s;">
+          <div class="app-tile tile-amber">
+            <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <path d="M24 30H52V52C52 58.6 46.6 64 40 64H36C29.4 64 24 58.6 24 52V30Z" fill="#78350F"/>
+              <path d="M52 35H58C61.3 35 64 37.7 64 41V46C64 49.3 61.3 52 58 52H52" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M31 21C31 17 34 16 34 13" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+              <path d="M43 21C43 17 46 16 46 13" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="38" cy="30" rx="14" ry="4" fill="#D97706"/>
+            </svg>
+          </div>
+          <span class="item-label">DormBrew.co</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Searchable "All Jobs / Work Log" Drawer -->
+  <aside class="jobs-drawer" id="jobs-drawer" aria-label="Completed Jobs and Projects">
+    <div class="jobs-drawer-head">
+      <div>
+        <strong class="mono">ALL JOBS &amp; WORK LOG</strong>
+        <p>Everything I’ve built &amp; delivered</p>
+      </div>
+      <button type="button" id="jobs-close" class="pill-btn mono">✕</button>
+    </div>
+    <input type="text" id="jobs-search" placeholder="Search jobs (AI, Excel, UTM, Live)..." />
+    <ul class="jobs-list" id="jobs-list"></ul>
+  </aside>
 </body>
 </html>
