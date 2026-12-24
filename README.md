@@ -1,4 +1,4 @@
-# Syarif Osa Reshky — Interactive AI Portfolio
+# Syarif Osa Reshky — Interactive  Portfolio
 
 Live site: **https://alongsyarif-bot.github.io/portfoliosyarif/**
 
