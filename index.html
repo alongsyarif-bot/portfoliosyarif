@@ -1,138 +1,310 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Syarif Osa Reshky Bin Resmin | Chemical Process Engineer &amp; Bioprocess AI Researcher</title>
-  <meta name="description" content="Interactive 3D water-pool portfolio of Syarif Osa Reshky Bin Resmin — BEM Graduate Engineer (G1271221A), Chemical Process Engineer &amp; Researcher at UTM Kuala Lumpur." />
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Syarif Osa Reshky — Chemical Process Engineer Portfolio</title>
+    <meta
+      name="description"
+      content="Interactive AI portfolio of Syarif Osa Reshky Bin Resmin, Bachelor of Chemical Process Engineering (Hons) graduate from UTMKL (BEM G1271221A). Explore engineering projects, technical skills, certifications, and contact details."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Full-Viewport Interactive Pastel Fluid Background -->
+    <canvas id="fluid-canvas" aria-hidden="true"></canvas>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet" />
+    <!-- Oversized Faint Background Watermark -->
+    <div id="hero-watermark" class="hero-watermark" aria-hidden="true">Syarif Osa</div>
 
-  <link rel="stylesheet" href="style.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <script defer src="script.js"></script>
-</head>
-<body>
-  <header class="topbar">
-    <button type="button" id="home-btn" class="brand-logo" aria-label="Return to pool view" title="Return to Pool">
-      <span class="pixel-mark">SR.</span>
+    <!-- Floating Top-Left Availability Badge (Visitor-Facing, Non-Editable) -->
+    <button
+      id="status-pill-trigger"
+      class="floating-pill"
+      type="button"
+      data-section="contact"
+      aria-label="Open contact and hiring availability"
+    >
+      <span
+        style="width: 9px; height: 9px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.2);"
+        aria-hidden="true"
+      ></span>
+      <span id="status-pill-text">BEM Graduate Engineer • Open to Work</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
     </button>
 
-    <div class="topbar-center mono">
-      <span class="bem-pill" id="bem-pill">BEM Graduate Engineer · G1271221A · Kuala Lumpur</span>
+    <!-- Floating Top-Right Controls -->
+    <div class="floating-top-right">
+      <a
+        id="top-cv-download"
+        class="home-return-btn"
+        style="display:inline-flex; background: rgba(15, 23, 42, 0.9); color: #ffffff; border-color: transparent;"
+        href="assets/SYARIF_OSA_RESHKY_BIN_RESMIN_CV_2026.pdf"
+        download="SYARIF_OSA_RESHKY_BIN_RESMIN_CV_2026.pdf"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>CV PDF</span>
+      </a>
+      <button id="home-return-btn" class="home-return-btn" type="button" aria-label="Back to home view">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        <span>Home</span>
+      </button>
+      <a
+        id="owner-admin-link"
+        class="icon-circle-btn"
+        href="admin/index.html"
+        title="Owner Admin Studio (Syarif only)"
+        aria-label="Owner Admin Studio"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+      </a>
+      <button id="info-trigger" class="icon-circle-btn" type="button" aria-label="About this interactive portfolio">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4" />
+          <path d="M12 8h.01" />
+        </svg>
+      </button>
     </div>
 
-    <div class="topbar-actions">
-      <div class="music-controls" role="group" aria-label="Background music controls">
-        <button type="button" id="music-play" class="pill-btn mono" aria-label="Play background music">▶ PLAY</button>
-        <button type="button" id="music-stop" class="pill-btn mono" aria-label="Stop background music" disabled>■ STOP</button>
-        <input
-          type="range"
-          id="music-vol"
-          class="vol-slider"
-          min="0"
-          max="1"
-          step="0.05"
-          value="0.25"
-          aria-label="Background music volume"
-          title="Volume"
+    <!-- ================================================================
+         HERO / LANDING VIEW
+         ================================================================ -->
+    <main id="hero-view" class="hero-view">
+      <button id="brand-mark-btn" class="brand-mark-btn" type="button" title="Trigger pastel fluid swirl" aria-label="Syarif monogram">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 6.5C15.8 5.2 14 4.5 12 4.5c-3 0-5 1.4-5 3.6 0 2.3 2.1 3.1 5.2 3.8 3.2.7 5.3 1.7 5.3 4.1 0 2.4-2.2 4-5.6 4-2.4 0-4.4-.8-5.7-2.2" />
+        </svg>
+      </button>
+
+      <h2 id="hero-greeting" class="hero-greeting">Hey, I'm Syarif 👋</h2>
+      <h1 id="hero-title" class="hero-title">Chemical Process Engineer</h1>
+
+      <div id="hero-avatar-stage" class="hero-avatar-stage" role="button" tabindex="0" aria-label="Meet Syarif">
+        <img
+          id="hero-avatar-img"
+          class="hero-avatar-img"
+          src="assets/memoji-avatar.png"
+          alt="3D Memoji avatar of Syarif Osa Reshky Bin Resmin"
         />
       </div>
-      <button type="button" id="jobs-btn" class="pill-btn mono" aria-expanded="false">
-        <span>ALL JOBS</span>
-        <span class="count-badge" id="jobs-count">5</span>
-      </button>
-      <button type="button" id="theme-toggle" class="theme-switch" aria-label="Toggle dark and light theme" title="Toggle theme">
-        <span class="switch-thumb" id="theme-icon">☾</span>
-      </button>
-    </div>
-  </header>
 
-  <audio id="bg-music" src="./assets/ambient.mp3" loop preload="metadata"></audio>
-
-  <main class="workspace" id="workspace">
-    <section class="case-stage" id="case-stage" aria-hidden="true">
-      <div class="case-sidebar">
-        <button type="button" id="back-to-pool" class="back-pool-btn mono">← POOL</button>
-        <div class="case-brand" id="case-brand"></div>
-        <nav class="case-tabs mono" id="case-tabs" aria-label="Case study sections"></nav>
-      </div>
-      <div class="case-content" id="case-content"></div>
-    </section>
-
-    <section class="pool-frame" id="pool-frame" aria-label="Interactive Bioprocess Water Pool">
-      <canvas id="gl" class="pool-canvas"></canvas>
-
-      <div class="pool-objects" id="pool-objects">
-        <button type="button" class="pool-item item-about" data-item="about" style="--x: 12%; --y: 23%; --delay: 0s;">
-          <div class="float-art avatar-art">
-            <svg viewBox="0 0 120 130" fill="none" aria-hidden="true">
-              <ellipse cx="60" cy="122" rx="28" ry="6" fill="rgba(0,0,0,0.35)"/>
-              <rect x="34" y="70" width="52" height="44" rx="16" fill="#1E293B"/>
-              <path d="M52 70H68V114H52V70Z" fill="#F8FAFC"/>
-              <path d="M57 74H63V102L60 107L57 102V74Z" fill="#10B981"/>
-              <rect x="32" y="20" width="56" height="52" rx="24" fill="#F3C6A5"/>
-              <path d="M28 42C28 20 42 12 60 12C78 12 92 20 92 42C86 32 76 28 60 30C44 28 34 32 28 42Z" fill="#0F172A"/>
-              <rect x="39" y="42" width="17" height="12" rx="4" stroke="#0F172A" stroke-width="2.5" fill="rgba(255,255,255,0.2)"/>
-              <rect x="64" y="42" width="17" height="12" rx="4" stroke="#0F172A" stroke-width="2.5" fill="rgba(255,255,255,0.2)"/>
-              <line x1="56" y1="47" x2="64" y2="47" stroke="#0F172A" stroke-width="2.5"/>
-              <circle cx="47.5" cy="48" r="2.5" fill="#0F172A"/>
-              <circle cx="72.5" cy="48" r="2.5" fill="#0F172A"/>
-              <path d="M54 59Q60 64 66 59" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+      <form id="hero-prompt-form" class="prompt-form" autocomplete="off">
+        <div class="prompt-pill">
+          <input
+            id="hero-prompt-input"
+            class="prompt-input"
+            type="text"
+            placeholder="Ask me about my UV sensor, algae AI, GHS experience, or certs..."
+            aria-label="Ask me anything"
+          />
+          <button id="hero-prompt-submit" class="prompt-submit" type="submit" aria-label="Send question">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
             </svg>
-          </div>
-          <span class="item-label">About</span>
+          </button>
+        </div>
+      </form>
+
+      <nav class="quick-tiles" aria-label="Portfolio sections">
+        <button id="tile-me" class="quick-tile" type="button" data-section="me">
+          <svg class="icon-teal" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+            <line x1="9" y1="9" x2="9.01" y2="9" />
+            <line x1="15" y1="9" x2="15.01" y2="9" />
+          </svg>
+          <span class="quick-tile-label">Me</span>
         </button>
 
-        <div class="about-peek" id="about-peek" aria-hidden="true">
-          <div class="peek-avatar"><span class="mono">SOR</span></div>
-          <div class="peek-meta">
-            <strong>Syarif Osa</strong>
-            <span class="mono">G1271221A</span>
+        <button id="tile-projects" class="quick-tile" type="button" data-section="projects">
+          <svg class="icon-green" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="7" width="20" height="14" rx="2" />
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+            <path d="M2 13h20" />
+          </svg>
+          <span class="quick-tile-label">Projects</span>
+        </button>
+
+        <button id="tile-skills" class="quick-tile" type="button" data-section="skills">
+          <svg class="icon-violet" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+          <span class="quick-tile-label">Skills</span>
+        </button>
+
+        <button id="tile-fun" class="quick-tile" type="button" data-section="fun">
+          <svg class="icon-pink" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.8 11.3 2 22l10.7-3.79" />
+            <path d="M4 3h.01" />
+            <path d="M22 8h.01" />
+            <path d="M15 2h.01" />
+            <path d="M22 20h.01" />
+            <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10" />
+            <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.11.7-.72 1.22-1.43 1.22H17" />
+            <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98v0C9.52 4.9 9 5.52 9 6.23V7" />
+            <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z" />
+          </svg>
+          <span class="quick-tile-label">Fun</span>
+        </button>
+
+        <button id="tile-contact" class="quick-tile" type="button" data-section="contact">
+          <svg class="icon-amber" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="7" r="4" />
+            <path d="M10.3 15H7a4 4 0 0 0-4 4v2" />
+            <circle cx="17" cy="17" r="3" />
+            <path d="m21 21-1.9-1.9" />
+          </svg>
+          <span class="quick-tile-label">Contact</span>
+        </button>
+      </nav>
+    </main>
+
+    <!-- ================================================================
+         CHAT / INTERACTIVE PORTFOLIO VIEW
+         ================================================================ -->
+    <section id="chat-view" class="chat-view" aria-label="Interactive AI Portfolio Chat">
+      <header id="chat-header" class="chat-header">
+        <button id="chat-avatar-btn" class="chat-avatar-btn" type="button" title="Return to home view">
+          <img
+            id="chat-avatar-img"
+            class="chat-avatar-img"
+            src="assets/memoji-avatar.png"
+            alt="Syarif Osa Reshky avatar"
+          />
+        </button>
+        <div id="active-query-pill" class="active-query-pill" aria-live="polite"></div>
+      </header>
+
+      <div id="chat-main" class="chat-main" aria-live="polite"></div>
+
+      <footer class="chat-dock">
+        <div class="chat-dock-inner">
+          <button id="quick-toggle-btn" class="quick-toggle-btn" type="button" aria-expanded="true">
+            <svg id="quick-toggle-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+            <span id="quick-toggle-label">Hide quick questions</span>
+          </button>
+
+          <div id="dock-quick-row" class="dock-quick-row" role="navigation" aria-label="Quick portfolio sections">
+            <button class="dock-quick-btn" type="button" data-section="me">
+              <span class="icon-teal">●</span> Me
+            </button>
+            <button class="dock-quick-btn" type="button" data-section="projects">
+              <span class="icon-green">●</span> Projects
+            </button>
+            <button class="dock-quick-btn" type="button" data-section="skills">
+              <span class="icon-violet">●</span> Skills
+            </button>
+            <button class="dock-quick-btn" type="button" data-section="fun">
+              <span class="icon-pink">●</span> Fun
+            </button>
+            <button class="dock-quick-btn" type="button" data-section="contact">
+              <span class="icon-amber">●</span> Contact
+            </button>
+            <button class="dock-quick-btn" type="button" data-section="resume">
+              <span>📄</span> CV &amp; Certs
+            </button>
+          </div>
+
+          <form id="dock-prompt-form" class="dock-form" autocomplete="off">
+            <div class="dock-pill">
+              <input
+                id="dock-prompt-input"
+                class="prompt-input"
+                type="text"
+                placeholder="Ask about projects, BEM cert, OSH, UTMKL, or contact..."
+                aria-label="Ask a follow-up question"
+              />
+              <button id="dock-prompt-submit" class="prompt-submit" type="submit" aria-label="Send message">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 19V5" />
+                  <path d="m5 12 7-7 7 7" />
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="dock-footer-note">
+            Syarif Osa Reshky Bin Resmin • BEM Graduate Engineer (G1271221A) • <a href="admin/index.html" style="text-decoration: underline;">Owner Admin</a>
           </div>
         </div>
-
-        <button type="button" class="pool-item item-sayhi" data-item="sayhi" style="--x: 86%; --y: 22%; --delay: 0.7s;">
-          <div class="float-art cloud-art">
-            <svg viewBox="0 0 130 90" fill="none" aria-hidden="true">
-              <defs>
-                <radialGradient id="cloudGrad" cx="40%" cy="30%" r="70%">
-                  <stop offset="0%" stop-color="#FFFFFF"/>
-                  <stop offset="100%" stop-color="#CBD5E1"/>
-                </radialGradient>
-              </defs>
-              <path d="M34 72H96C110 72 120 62 120 49C120 37 111 27 99 26C94 14 82 6 68 6C52 6 39 17 36 32C22 33 12 43 12 55C12 65 22 72 34 72Z" fill="url(#cloudGrad)"/>
-              <path d="M52 44Q56 39 60 44" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M74 44Q78 39 82 44" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
-              <ellipse cx="49" cy="50" rx="4" ry="2.5" fill="#FDA4AF"/>
-              <ellipse cx="85" cy="50" rx="4" ry="2.5" fill="#FDA4AF"/>
-              <path d="M63 50Q67 54 71 50" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <span class="item-label">Say hi</span>
-        </button>
-
-        <form class="water-message-bar" id="water-message-bar" aria-hidden="true">
-          <input type="text" id="water-message-input" maxlength="42" placeholder="Leave a line on the water..." autocomplete="off" />
-          <button type="submit">Send</button>
-        </form>
-      </div>
+      </footer>
     </section>
-  </main>
 
-  <aside class="jobs-drawer" id="jobs-drawer" aria-label="Completed Jobs and Projects">
-    <div class="jobs-drawer-head">
-      <div>
-        <strong class="mono">ALL JOBS &amp; WORK LOG</strong>
-        <p>Experience, projects &amp; milestones</p>
+    <!-- Floating Bottom-Right Fluid Mood Control -->
+    <div class="floating-mood-wrap">
+      <div id="fluid-popover" class="fluid-popover" role="dialog" aria-label="Fluid background settings">
+        <p class="fluid-popover-title">Fluid Canvas</p>
+        <div class="fluid-mode-list">
+          <button class="fluid-mode-btn active" type="button" data-fluid-mode="vivid">
+            <span>Pastel Silk</span><span>✦</span>
+          </button>
+          <button class="fluid-mode-btn" type="button" data-fluid-mode="soft">
+            <span>Soft Mist</span><span>○</span>
+          </button>
+          <button class="fluid-mode-btn" type="button" data-fluid-mode="off">
+            <span>Minimal (Off)</span><span>—</span>
+          </button>
+        </div>
       </div>
-      <button type="button" id="jobs-close" class="pill-btn mono">✕</button>
+      <button id="floating-mood-btn" class="floating-mood-btn" type="button" title="Fluid background effects" aria-label="Toggle fluid background options">
+        &gt;_&lt;
+      </button>
     </div>
-    <input type="text" id="jobs-search" placeholder="Search role, GHS, Arduino, UTM, McCafe..." />
-    <ul class="jobs-list" id="jobs-list"></ul>
-  </aside>
-</body>
+
+    <!-- Project Detail Modal (Apple-style) -->
+    <div id="project-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="project-modal" id="project-modal-content"></div>
+    </div>
+
+    <!-- Photo Lightbox Modal -->
+    <div id="lightbox-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Expanded photo preview" />
+    </div>
+
+    <!-- Info Modal -->
+    <div id="info-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="info-modal">
+        <button id="info-modal-close" class="modal-close-btn" type="button" aria-label="Close info modal">✕</button>
+        <span class="modal-category">AI Portfolio</span>
+        <h2 class="modal-title" style="font-size: 1.5rem; margin-bottom: 12px;">Syarif Osa Reshky Bin Resmin</h2>
+        <p class="modal-desc" style="margin-bottom: 12px;">
+          Welcome to Syarif's interactive Chemical Process Engineering portfolio! Tap any card
+          (<strong>Me</strong>, <strong>Projects</strong>, <strong>Skills</strong>, <strong>Fun</strong>,
+          <strong>Contact</strong>, or <strong>CV &amp; Certs</strong>) or ask anything directly in the chat bar.
+        </p>
+        <p class="modal-desc" style="margin-bottom: 0;">
+          Site owner? Open the <a href="admin/index.html" style="color: var(--accent); font-weight: 600; text-decoration: underline;">Owner Admin Studio</a> to edit content without coding and publish directly to GitHub.
+        </p>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="portfolio-data.js"></script>
+    <script src="fluid-cursor.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>

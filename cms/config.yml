@@ -1,0 +1,149 @@
+backend:
+  name: github
+  repo: alongsyarif-bot/portfoliosyarif
+  branch: main
+
+media_folder: "assets"
+public_folder: "assets"
+
+collections:
+  - name: "portfolio"
+    label: "Syarif AI Portfolio Content"
+    files:
+      - file: "portfolio-data.json"
+        label: "Edit Entire Portfolio (No-Code)"
+        name: "portfolio_data"
+        format: "json"
+        fields:
+          - label: "Profile & Hero"
+            name: "brand"
+            widget: "object"
+            fields:
+              - { label: "First Name", name: "firstName", widget: "string" }
+              - { label: "Full Name", name: "fullName", widget: "string" }
+              - { label: "Background Watermark", name: "watermark", widget: "string" }
+              - { label: "Hero Greeting", name: "greeting", widget: "string" }
+              - { label: "Hero Role / Headline", name: "role", widget: "string" }
+              - { label: "Subtitle (Degree / University)", name: "subtitle", widget: "string" }
+              - { label: "Location", name: "location", widget: "string" }
+              - { label: "BEM Registration", name: "bemReg", widget: "string" }
+              - { label: "Availability Pill Text", name: "availability", widget: "string" }
+              - { label: "3D Memoji Avatar", name: "avatar", widget: "image" }
+              - { label: "Profile Portrait Photo", name: "portrait", widget: "image" }
+              - { label: "Official CV PDF", name: "cvUrl", widget: "file" }
+              - { label: "CV Download Filename", name: "cvFilename", widget: "string" }
+              - { label: "Tagline", name: "tagline", widget: "text" }
+              - { label: "Professional Bio", name: "bio", widget: "text" }
+              - { label: "Profile Tags", name: "tags", widget: "list", field: { label: "Tag", name: "tag", widget: "string" } }
+
+          - label: "Projects Carousel"
+            name: "projects"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.year}})"
+            fields:
+              - { label: "Unique ID", name: "id", widget: "string" }
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Project Title", name: "title", widget: "string" }
+              - { label: "Year", name: "year", widget: "string" }
+              - { label: "Cover Artwork", name: "image", widget: "image" }
+              - label: "Project Gallery Pictures"
+                name: "gallery"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Picture", name: "src", widget: "image" }
+                  - { label: "Caption (Optional)", name: "caption", widget: "string", required: false }
+              - { label: "Short Summary", name: "shortDesc", widget: "string" }
+              - { label: "Full Description", name: "description", widget: "text" }
+              - { label: "Key Highlights", name: "highlights", widget: "list", field: { label: "Highlight", name: "item", widget: "string" } }
+              - { label: "Technologies", name: "technologies", widget: "list", field: { label: "Tech", name: "item", widget: "string" } }
+              - label: "External Links"
+                name: "links"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Button Label", name: "label", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string" }
+
+          - label: "Technical Skills"
+            name: "skills"
+            widget: "list"
+            summary: "{{fields.category}}"
+            fields:
+              - { label: "Category Name", name: "category", widget: "string" }
+              - label: "Icon"
+                name: "icon"
+                widget: "select"
+                options: ["sparkles", "server", "layout", "palette", "users"]
+                default: "sparkles"
+              - { label: "Skills", name: "items", widget: "list", field: { label: "Skill", name: "item", widget: "string" } }
+
+          - label: "Fun & Highlights"
+            name: "fun"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "string" }
+              - { label: "Feature Photo", name: "image", widget: "image" }
+              - { label: "Story", name: "story", widget: "text" }
+              - { label: "Highlights", name: "highlights", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
+
+          - label: "Contact & Academic Reference"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Phone", name: "phone", widget: "string" }
+              - { label: "Location", name: "location", widget: "string" }
+              - { label: "Credential Subtitle", name: "responseTime", widget: "string" }
+              - label: "Social Links"
+                name: "socials"
+                widget: "list"
+                fields:
+                  - { label: "Platform Name", name: "name", widget: "string" }
+                  - { label: "Display Handle", name: "handle", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string" }
+              - label: "Academic Reference"
+                name: "reference"
+                widget: "object"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Institution", name: "institution", widget: "string" }
+                  - { label: "Address", name: "address", widget: "string" }
+
+          - label: "CV, Experience, Education & Certifications"
+            name: "resume"
+            widget: "object"
+            fields:
+              - { label: "CV Summary", name: "summary", widget: "text" }
+              - label: "Work Experience"
+                name: "experience"
+                widget: "list"
+                fields:
+                  - { label: "Role", name: "role", widget: "string" }
+                  - { label: "Company", name: "company", widget: "string" }
+                  - { label: "Period", name: "period", widget: "string" }
+                  - { label: "Details", name: "details", widget: "text" }
+              - label: "Leadership"
+                name: "leadership"
+                widget: "list"
+                fields:
+                  - { label: "Role", name: "role", widget: "string" }
+                  - { label: "Organization", name: "organization", widget: "string" }
+                  - { label: "Period", name: "period", widget: "string" }
+                  - { label: "Details", name: "details", widget: "text" }
+              - label: "Education"
+                name: "education"
+                widget: "list"
+                fields:
+                  - { label: "Degree", name: "degree", widget: "string" }
+                  - { label: "School", name: "school", widget: "string" }
+                  - { label: "Period", name: "period", widget: "string" }
+              - { label: "Achievements & Certifications", name: "certifications", widget: "list", field: { label: "Certification", name: "item", widget: "string" } }
+              - label: "Languages"
+                name: "languages"
+                widget: "list"
+                fields:
+                  - { label: "Language", name: "name", widget: "string" }
+                  - { label: "Level", name: "level", widget: "string" }

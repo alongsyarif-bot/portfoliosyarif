@@ -1,11 +1,1118 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio Admin — Syarif</title>
-</head>
-<body>
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owner Admin Studio — Syarif Portfolio</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --card: #ffffff;
+        --muted: #f1f3f6;
+        --border: rgba(15, 23, 42, 0.1);
+        --ink: #0f172a;
+        --ink-2: #374151;
+        --ink-muted: #6b7280;
+        --accent: #0171e3;
+        --accent-hover: #005ec4;
+        --green: #059669;
+        --red: #dc2626;
+        --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+      button, input, textarea, select { font-family: inherit; }
+
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 14px 24px; background: rgba(255,255,255,0.88); backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border);
+      }
+      .brand { display: flex; align-items: center; gap: 10px; }
+      .brand-badge {
+        width: 34px; height: 34px; border-radius: 10px; background: #0f172a; color: #fff;
+        display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem;
+      }
+      .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; }
+      .brand p { margin: 0; font-size: 0.76rem; color: var(--ink-muted); }
+
+      .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .conn-pill {
+        display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 9999px;
+        background: var(--muted); font-size: 0.78rem; font-weight: 600; color: var(--ink-2);
+      }
+      .conn-dot { width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; }
+      .conn-pill.connected { background: rgba(5, 150, 105, 0.12); color: var(--green); }
+      .conn-pill.connected .conn-dot { background: #10b981; }
+
+      .btn {
+        display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 10px;
+        border: 1px solid var(--border); background: var(--card); color: var(--ink);
+        font-size: 0.83rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.15s ease;
+      }
+      .btn:hover { background: var(--muted); }
+      .btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+      .btn-danger { color: var(--red); border-color: rgba(220, 38, 38, 0.25); }
+      .btn-danger:hover { background: rgba(220, 38, 38, 0.08); }
+      .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
+
+      .layout {
+        max-width: 1120px; margin: 24px auto 64px; padding: 0 20px;
+        display: grid; grid-template-columns: 230px 1fr; gap: 22px; align-items: start;
+      }
+
+      .sidebar {
+        position: sticky; top: 82px;
+        background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 10px;
+        display: grid; gap: 4px;
+      }
+      .nav-btn {
+        display: flex; align-items: center; justify-content: space-between; width: 100%;
+        padding: 10px 13px; border: 0; border-radius: 11px; background: transparent;
+        font-size: 0.86rem; font-weight: 600; color: var(--ink-2); cursor: pointer; text-align: left;
+      }
+      .nav-btn:hover { background: var(--muted); color: var(--ink); }
+      .nav-btn.active { background: rgba(1, 113, 227, 0.1); color: var(--accent); }
+
+      .panel {
+        background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 26px;
+        box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+      }
+      .panel-title { margin: 0 0 4px; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.025em; }
+      .panel-sub { margin: 0 0 22px; font-size: 0.86rem; color: var(--ink-muted); }
+
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .field { display: grid; gap: 6px; margin-bottom: 14px; }
+      .field label { font-size: 0.78rem; font-weight: 700; color: var(--ink-2); }
+      .field input[type="text"],
+      .field input[type="email"],
+      .field input[type="password"],
+      .field input[type="url"],
+      .field textarea,
+      .field select {
+        width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+        background: #fafbfc; font-size: 0.88rem; color: var(--ink); outline: none;
+      }
+      .field input:focus, .field textarea:focus, .field select:focus {
+        border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(1,113,227,0.12);
+      }
+      .field textarea { min-height: 84px; resize: vertical; line-height: 1.5; }
+      .hint { font-size: 0.75rem; color: var(--ink-muted); }
+
+      .item-card {
+        border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 16px;
+        background: #fcfcfd;
+      }
+      .item-head {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+        margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+      }
+      .item-head h3 { margin: 0; font-size: 0.96rem; font-weight: 700; }
+
+      .upload-box {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        padding: 14px; border-radius: 14px; background: var(--muted); margin-bottom: 14px;
+      }
+      .upload-thumb {
+        width: 58px; height: 58px; border-radius: 12px; object-fit: cover; background: #e5e7eb;
+      }
+
+      /* Owner Auth Gate */
+      .gate-wrap {
+        min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+      }
+      .gate-card {
+        width: 100%; max-width: 500px; background: var(--card); border: 1px solid var(--border);
+        border-radius: 24px; padding: 30px; box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+      }
+      .gate-card h1 { margin: 8px 0 6px; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; }
+      .gate-card p { margin: 0 0 20px; font-size: 0.88rem; line-height: 1.6; color: var(--ink-muted); }
+      .gate-steps {
+        margin: 0 0 18px; padding: 14px 16px 14px 30px; border-radius: 14px; background: var(--muted);
+        font-size: 0.8rem; line-height: 1.6; color: var(--ink-2);
+      }
+      .gate-steps a { color: var(--accent); font-weight: 600; }
+      .gate-error {
+        display: none; margin-bottom: 14px; padding: 10px 12px; border-radius: 10px;
+        background: rgba(220, 38, 38, 0.1); color: var(--red); font-size: 0.82rem; font-weight: 600;
+      }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 24px; z-index: 100; transform: translateX(-50%) translateY(16px);
+        padding: 11px 18px; border-radius: 9999px; background: #0f172a; color: #fff;
+        font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.22s ease;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      .hidden { display: none !important; }
+
+      @media (max-width: 820px) {
+        .layout { grid-template-columns: 1fr; }
+        .sidebar { position: static; display: flex; overflow-x: auto; }
+        .nav-btn { white-space: nowrap; }
+        .grid-2 { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================================================================
+         OWNER ADMIN CONNECTION GATE (GitHub Repo Owner Verification)
+         ================================================================ -->
+    <div id="auth-gate" class="gate-wrap">
+      <div class="gate-card">
+        <div class="brand-badge">🔒</div>
+        <h1>Owner Admin Connection</h1>
+        <p>
+          Only the GitHub repository owner (<strong>Syarif</strong>) can publish live changes to this portfolio without writing code.
+          Your GitHub token stays strictly in your browser and is never committed to code.
+        </p>
+
+        <ol class="gate-steps">
+          <li>
+            Create a GitHub
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-Grained Token</a>
+            scoped <strong>only</strong> to your portfolio repo with <strong>Contents: Read &amp; Write</strong>.
+          </li>
+          <li>Enter your repository and token below to verify owner write access.</li>
+          <li>Edit any text, project, skill, photo, or CV PDF and click <strong>Publish Live</strong>.</li>
+        </ol>
+
+        <div id="gate-error" class="gate-error"></div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="gh-owner">GitHub Username</label>
+            <input id="gh-owner" type="text" value="alongsyarif-bot" />
+          </div>
+          <div class="field">
+            <label for="gh-repo">Repository Name</label>
+            <input id="gh-repo" type="text" value="portfoliosyarif" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="gh-branch">Branch</label>
+            <input id="gh-branch" type="text" value="main" />
+          </div>
+          <div class="field">
+            <label for="gh-token">GitHub Personal Access Token</label>
+            <input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
+          <button id="btn-connect-gh" class="btn btn-primary" style="flex:1; justify-content:center;" type="button">
+            Connect &amp; Verify Owner
+          </button>
+          <button id="btn-local-mode" class="btn" type="button">
+            Edit Local Draft Only
+          </button>
+        </div>
+
+        <div style="margin-top:16px; display:flex; justify-content:space-between; font-size:0.78rem; color:var(--ink-muted);">
+          <a href="../index.html" style="color:var(--ink-2); font-weight:600; text-decoration:none;">← Back to Portfolio</a>
+          <a href="../cms/index.html" style="color:var(--accent); font-weight:600; text-decoration:none;">Open Sveltia CMS →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         NO-CODE OWNER ADMIN STUDIO
+         ================================================================ -->
+    <div id="studio-app" class="hidden">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge">S</div>
+          <div>
+            <h1>Syarif Portfolio Admin Studio</h1>
+            <p id="repo-subtitle">No-code visual editor • Connected to portfolio-data.json</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="conn-pill" class="conn-pill">
+            <span class="conn-dot"></span>
+            <span id="conn-label">Local Draft Mode</span>
+          </span>
+          <a class="btn" href="../index.html?preview=draft" target="_blank" rel="noopener noreferrer">Preview Draft ↗</a>
+          <button id="btn-export-json" class="btn" type="button">Export JSON</button>
+          <button id="btn-publish-live" class="btn btn-primary" type="button">Publish Live to GitHub</button>
+          <button id="btn-disconnect" class="btn btn-danger btn-sm" type="button" title="Lock admin & clear browser token">Lock / Sign Out</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <nav class="sidebar" aria-label="Admin sections">
+          <button class="nav-btn active" type="button" data-tab="profile"><span>👤 Profile &amp; Media</span></button>
+          <button class="nav-btn" type="button" data-tab="projects"><span>🚀 Projects</span><span id="count-projects"></span></button>
+          <button class="nav-btn" type="button" data-tab="skills"><span>⚡ Skills</span><span id="count-skills"></span></button>
+          <button class="nav-btn" type="button" data-tab="fun"><span>🏆 Fun &amp; Awards</span></button>
+          <button class="nav-btn" type="button" data-tab="contact"><span>📬 Contact &amp; Ref</span></button>
+          <button class="nav-btn" type="button" data-tab="resume"><span>📄 CV &amp; Certs</span></button>
+          <button class="nav-btn" type="button" data-tab="connection"><span>🔌 Admin Connection</span></button>
+        </nav>
+
+        <main id="editor-panel" class="panel"></main>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="../portfolio-data.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        const STORAGE_CONN = "syarif_portfolio_gh_conn";
+        const STORAGE_DRAFT = "syarif_portfolio_admin_draft";
+
+        let state = {
+          data: null,
+          tab: "profile",
+          conn: { owner: "alongsyarif-bot", repo: "portfoliosyarif", branch: "main", token: "", user: "", verified: false },
+          pendingUploads: {}, // path -> { base64, filename }
+        };
+
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+
+        function toast(msg) {
+          const el = $("toast");
+          el.textContent = msg;
+          el.classList.add("show");
+          clearTimeout(toast._t);
+          toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+        }
+
+        function saveDraft() {
+          try {
+            localStorage.setItem(STORAGE_DRAFT, JSON.stringify(state.data));
+          } catch {}
+          updateCounts();
+        }
+
+        function updateCounts() {
+          if (!state.data) return;
+          $("count-projects").textContent = state.data.projects.length;
+          $("count-skills").textContent = state.data.skills.length;
+        }
+
+        async function loadInitialData() {
+          // 1. Check existing admin draft
+          const savedDraft = localStorage.getItem(STORAGE_DRAFT);
+          if (savedDraft) {
+            try {
+              state.data = JSON.parse(savedDraft);
+              return;
+            } catch {}
+          }
+          // 2. Fetch live portfolio-data.json from site
+          try {
+            const res = await fetch("../portfolio-data.json?t=" + Date.now(), { cache: "no-store" });
+            if (res.ok) {
+              state.data = await res.json();
+              return;
+            }
+          } catch {}
+          // 3. Fallback to portfolio-data.js
+          state.data = JSON.parse(JSON.stringify(window.PORTFOLIO_DATA));
+        }
+
+        /* ---------- GitHub Owner API Helpers ---------- */
+        async function ghRequest(path, method = "GET", body = null) {
+          const headers = {
+            Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${state.conn.token}`,
+          };
+          if (body) headers["Content-Type"] = "application/json";
+          const res = await fetch(`https://api.github.com${path}`, {
+            method,
+            headers,
+            body: body ? JSON.stringify(body) : null,
+          });
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(json.message || `GitHub API error (${res.status})`);
+          }
+          return json;
+        }
+
+        async function verifyGitHubOwner(owner, repo, branch, token) {
+          state.conn = { owner, repo, branch, token, user: "", verified: false };
+          const user = await ghRequest("/user");
+          const repoInfo = await ghRequest(`/repos/${owner}/${repo}`);
+          if (!repoInfo.permissions || !repoInfo.permissions.push) {
+            throw new Error(`Account @${user.login} does not have write/owner access to ${owner}/${repo}.`);
+          }
+          state.conn.user = user.login;
+          state.conn.verified = true;
+          localStorage.setItem(STORAGE_CONN, JSON.stringify(state.conn));
+
+          // Pull latest portfolio-data.json from GitHub if it exists
+          try {
+            const file = await ghRequest(`/repos/${owner}/${repo}/contents/portfolio-data.json?ref=${encodeURIComponent(branch)}`);
+            if (file && file.content) {
+              const decoded = decodeURIComponent(escape(atob(file.content.replace(/\n/g, ""))));
+              state.data = JSON.parse(decoded);
+              saveDraft();
+            }
+          } catch {
+            // File may not exist yet on target repo; keep current local data ready to publish
+          }
+        }
+
+        async function upsertGitHubFile(filePath, base64Content, commitMsg) {
+          const { owner, repo, branch } = state.conn;
+          let sha = undefined;
+          try {
+            const existing = await ghRequest(`/repos/${owner}/${repo}/contents/${filePath}?ref=${encodeURIComponent(branch)}`);
+            sha = existing.sha;
+          } catch {}
+          const payload = { message: commitMsg, content: base64Content, branch };
+          if (sha) payload.sha = sha;
+          return ghRequest(`/repos/${owner}/${repo}/contents/${filePath}`, "PUT", payload);
+        }
+
+        function utf8ToBase64(str) {
+          return btoa(unescape(encodeURIComponent(str)));
+        }
+
+        async function publishLive() {
+          if (!state.conn.verified || !state.conn.token) {
+            state.tab = "connection";
+            renderTab();
+            toast("Connect your GitHub owner token first to publish live!");
+            return;
+          }
+          const btn = $("btn-publish-live");
+          btn.disabled = true;
+          btn.textContent = "Publishing...";
+          try {
+            // 1. Upload any newly attached images or CV PDF into assets/
+            const uploadEntries = Object.entries(state.pendingUploads);
+            for (const [repoPath, info] of uploadEntries) {
+              await upsertGitHubFile(repoPath, info.base64, `Admin: upload ${info.filename}`);
+            }
+            state.pendingUploads = {};
+
+            // 2. Commit portfolio-data.json (primary live data source)
+            const jsonText = JSON.stringify(state.data, null, 2) + "\n";
+            await upsertGitHubFile("portfolio-data.json", utf8ToBase64(jsonText), "Admin: update portfolio content (no-code)");
+
+            // 3. Also keep portfolio-data.js in sync as zero-fetch fallback
+            const jsText = `window.PORTFOLIO_DATA = ${jsonText};\n`;
+            await upsertGitHubFile("portfolio-data.js", utf8ToBase64(jsText), "Admin: sync portfolio-data.js fallback");
+
+            toast("Published live to GitHub! Live site refreshes in ~30s.");
+          } catch (err) {
+            toast(`Publish failed: ${err.message}`);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Publish Live to GitHub";
+          }
+        }
+
+        function resolveImgPreview(src) {
+          if (!src) return "";
+          if (src.startsWith("data:") || src.startsWith("http://") || src.startsWith("https://")) return src;
+          if (state.pendingUploads[src] && state.pendingUploads[src].dataUrl) {
+            return state.pendingUploads[src].dataUrl;
+          }
+          return "../" + src;
+        }
+
+        function queueFileUpload(file, targetFolder, onDone) {
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+          const repoPath = `${targetFolder}/${safeName}`;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const dataUrl = reader.result;
+            const b64 = String(dataUrl).split(",")[1];
+            state.pendingUploads[repoPath] = { base64: b64, filename: safeName, dataUrl };
+            onDone(repoPath, dataUrl);
+            saveDraft();
+            toast(`Queued ${safeName} — click Publish Live to upload!`);
+          };
+          reader.readAsDataURL(file);
+        }
+
+        /* ---------- Enter Studio ---------- */
+        function showStudio() {
+          $("auth-gate").classList.add("hidden");
+          $("studio-app").classList.remove("hidden");
+          const pill = $("conn-pill");
+          if (state.conn.verified) {
+            pill.classList.add("connected");
+            $("conn-label").textContent = `@${state.conn.user} • ${state.conn.repo}`;
+            $("repo-subtitle").textContent = `Connected to github.com/${state.conn.owner}/${state.conn.repo} (${state.conn.branch})`;
+          } else {
+            pill.classList.remove("connected");
+            $("conn-label").textContent = "Local Draft Mode";
+            $("repo-subtitle").textContent = "Editing local draft • Connect GitHub to publish live";
+          }
+          updateCounts();
+          renderTab();
+        }
+
+        /* ---------- Tab Renderers ---------- */
+        function renderTab() {
+          document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === state.tab));
+          const root = $("editor-panel");
+          if (state.tab === "profile") renderProfile(root);
+          else if (state.tab === "projects") renderProjects(root);
+          else if (state.tab === "skills") renderSkills(root);
+          else if (state.tab === "fun") renderFun(root);
+          else if (state.tab === "contact") renderContact(root);
+          else if (state.tab === "resume") renderResume(root);
+          else if (state.tab === "connection") renderConnection(root);
+        }
+
+        function renderProfile(root) {
+          const b = state.data.brand;
+          root.innerHTML = `
+            <h2 class="panel-title">Profile, Hero &amp; Media</h2>
+            <p class="panel-sub">Edit your landing headline, bio, Memoji avatar, profile photo, and downloadable CV PDF.</p>
+
+            <div class="upload-box">
+              <img id="prev-avatar" class="upload-thumb" src="${esc(b.avatar.startsWith('data:') ? b.avatar : '../' + b.avatar)}" alt="Avatar preview" />
+              <div style="flex:1; min-width:200px;">
+                <div style="font-size:0.84rem; font-weight:700;">3D Memoji / Hero Avatar</div>
+                <div class="hint">${esc(b.avatar)}</div>
+              </div>
+              <input id="up-avatar" type="file" accept="image/*" />
+            </div>
+
+            <div class="upload-box">
+              <img id="prev-portrait" class="upload-thumb" src="${esc(b.portrait.startsWith('data:') ? b.portrait : '../' + b.portrait)}" alt="Portrait preview" />
+              <div style="flex:1; min-width:200px;">
+                <div style="font-size:0.84rem; font-weight:700;">"Me" Section Portrait Photo</div>
+                <div class="hint">${esc(b.portrait)}</div>
+              </div>
+              <input id="up-portrait" type="file" accept="image/*" />
+            </div>
+
+            <div class="upload-box">
+              <div class="brand-badge" style="width:48px;height:48px;">PDF</div>
+              <div style="flex:1; min-width:200px;">
+                <div style="font-size:0.84rem; font-weight:700;">Official Downloadable CV (PDF)</div>
+                <div class="hint">${esc(b.cvUrl || "assets/SYARIF_OSA_RESHKY_BIN_RESMIN_CV_2026.pdf")}</div>
+              </div>
+              <input id="up-cv" type="file" accept="application/pdf" />
+            </div>
+
+            <div class="grid-2">
+              <div class="field"><label>First Name</label><input id="f-first" type="text" value="${esc(b.firstName)}" /></div>
+              <div class="field"><label>Full Name</label><input id="f-full" type="text" value="${esc(b.fullName)}" /></div>
+              <div class="field"><label>Hero Greeting</label><input id="f-greet" type="text" value="${esc(b.greeting)}" /></div>
+              <div class="field"><label>Hero Headline / Role</label><input id="f-role" type="text" value="${esc(b.role)}" /></div>
+              <div class="field"><label>Watermark Text</label><input id="f-wm" type="text" value="${esc(b.watermark)}" /></div>
+              <div class="field"><label>Degree / Subtitle</label><input id="f-sub" type="text" value="${esc(b.subtitle)}" /></div>
+              <div class="field"><label>Location</label><input id="f-loc" type="text" value="${esc(b.location)}" /></div>
+              <div class="field"><label>BEM / Registration Badge</label><input id="f-bem" type="text" value="${esc(b.bemReg)}" /></div>
+            </div>
+            <div class="field"><label>Top-Left Availability Status Pill</label><input id="f-avail" type="text" value="${esc(b.availability)}" /></div>
+            <div class="field"><label>One-Line Tagline</label><input id="f-tag" type="text" value="${esc(b.tagline)}" /></div>
+            <div class="field"><label>Professional Bio ("Me" Section)</label><textarea id="f-bio">${esc(b.bio)}</textarea></div>
+            <div class="field"><label>Profile Tags (comma-separated)</label><input id="f-tags" type="text" value="${esc((b.tags || []).join(', '))}" /></div>
+          `;
+
+          const bind = (id, key, transform) => {
+            $(id).addEventListener("input", (e) => {
+              b[key] = transform ? transform(e.target.value) : e.target.value;
+              saveDraft();
+            });
+          };
+          bind("f-first", "firstName");
+          bind("f-full", "fullName");
+          bind("f-greet", "greeting");
+          bind("f-role", "role");
+          bind("f-wm", "watermark");
+          bind("f-sub", "subtitle");
+          bind("f-loc", "location");
+          bind("f-bem", "bemReg");
+          bind("f-avail", "availability");
+          bind("f-tag", "tagline");
+          bind("f-bio", "bio");
+          bind("f-tags", "tags", (v) => v.split(",").map((x) => x.trim()).filter(Boolean));
+
+          $("up-avatar").onchange = (e) => {
+            if (!e.target.files[0]) return;
+            queueFileUpload(e.target.files[0], "assets", (repoPath, previewUrl) => {
+              b.avatar = repoPath;
+              $("prev-avatar").src = previewUrl;
+            });
+          };
+          $("up-portrait").onchange = (e) => {
+            if (!e.target.files[0]) return;
+            queueFileUpload(e.target.files[0], "assets", (repoPath, previewUrl) => {
+              b.portrait = repoPath;
+              $("prev-portrait").src = previewUrl;
+            });
+          };
+          $("up-cv").onchange = (e) => {
+            if (!e.target.files[0]) return;
+            queueFileUpload(e.target.files[0], "assets", (repoPath) => {
+              b.cvUrl = repoPath;
+              b.cvFilename = repoPath.split("/").pop();
+              renderProfile(root);
+            });
+          };
+        }
+
+        function renderProjects(root) {
+          const list = state.data.projects;
+          root.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
+              <div>
+                <h2 class="panel-title">Projects &amp; Case Studies</h2>
+                <p class="panel-sub" style="margin-bottom:0;">Add, edit, reorder, or remove projects — and upload cover &amp; gallery pictures for each project.</p>
+              </div>
+              <button id="btn-add-proj" class="btn btn-primary" type="button">+ Add Project</button>
+            </div>
+            <div id="proj-list"></div>
+          `;
+
+          const container = $("proj-list");
+          list.forEach((p, idx) => {
+            if (!Array.isArray(p.gallery)) p.gallery = [];
+            const card = document.createElement("div");
+            card.className = "item-card";
+            const linksStr = (p.links || []).map((l) => `${l.label} | ${l.url}`).join("\n");
+            const galleryHTML = p.gallery
+              .map((g, gIdx) => {
+                const item = typeof g === "string" ? { src: g, caption: "" } : g;
+                return `
+                  <div style="border:1px solid var(--border); border-radius:12px; padding:10px; background:#fff; display:grid; gap:8px;">
+                    <img src="${esc(resolveImgPreview(item.src))}" alt="Gallery ${gIdx + 1}" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; background:#e5e7eb;" />
+                    <input data-gcap="${gIdx}" type="text" placeholder="Caption (optional)" value="${esc(item.caption || "")}" style="width:100%; padding:6px 8px; border-radius:8px; border:1px solid var(--border); font-size:0.78rem;" />
+                    <div style="display:flex; gap:6px; justify-content:space-between;">
+                      <button class="btn btn-sm" data-gcover="${gIdx}" type="button" title="Use this picture as project cover">Set Cover</button>
+                      <button class="btn btn-danger btn-sm" data-gdel="${gIdx}" type="button">Remove</button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("");
+
+            card.innerHTML = `
+              <div class="item-head">
+                <h3>${idx + 1}. ${esc(p.title || "Untitled Project")}</h3>
+                <div style="display:flex; gap:6px;">
+                  ${idx > 0 ? `<button class="btn btn-sm" data-move-up="${idx}" type="button">↑</button>` : ""}
+                  ${idx < list.length - 1 ? `<button class="btn btn-sm" data-move-down="${idx}" type="button">↓</button>` : ""}
+                  <button class="btn btn-danger btn-sm" data-del-proj="${idx}" type="button">Delete</button>
+                </div>
+              </div>
+
+              <!-- Visual Cover Picture Editor -->
+              <div class="upload-box" style="align-items:flex-start;">
+                <img src="${esc(resolveImgPreview(p.image))}" alt="${esc(p.title)} cover" style="width:76px; height:98px; border-radius:12px; object-fit:cover; background:#e5e7eb; flex-shrink:0;" />
+                <div style="flex:1; min-width:200px; display:grid; gap:8px;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                    <div>
+                      <div style="font-size:0.86rem; font-weight:700;">Project Cover Picture</div>
+                      <div class="hint">Shown on the main Projects carousel card &amp; modal hero</div>
+                    </div>
+                    <label class="btn btn-primary btn-sm" style="margin:0; cursor:pointer;">
+                      Change Cover Picture
+                      <input data-pupload="${idx}" type="file" accept="image/*" style="display:none;" />
+                    </label>
+                  </div>
+                  <input data-pfield="image" type="text" placeholder="assets/my-cover.png or https://..." value="${esc(p.image)}" style="width:100%; padding:8px 10px; border-radius:9px; border:1px solid var(--border); background:#fff; font-size:0.8rem;" />
+                </div>
+              </div>
+
+              <!-- Multi-Photo Project Gallery Editor -->
+              <div style="padding:14px; border-radius:14px; background:var(--muted); margin-bottom:14px;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:${p.gallery.length ? "12px" : "0"};">
+                  <div>
+                    <div style="font-size:0.86rem; font-weight:700;">Project Gallery Pictures (${p.gallery.length})</div>
+                    <div class="hint">Add extra photos, lab prototypes, or screenshots shown inside this project's popup</div>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <label class="btn btn-sm" style="margin:0; cursor:pointer; background:#fff;">
+                      + Add Picture(s)
+                      <input data-gupload="${idx}" type="file" accept="image/*" multiple style="display:none;" />
+                    </label>
+                    <button class="btn btn-sm" data-gurl="${idx}" type="button" style="background:#fff;">+ Image URL</button>
+                  </div>
+                </div>
+                ${
+                  p.gallery.length
+                    ? `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:10px;">${galleryHTML}</div>`
+                    : ""
+                }
+              </div>
+
+              <div class="grid-2">
+                <div class="field"><label>Title</label><input data-pfield="title" type="text" value="${esc(p.title)}" /></div>
+                <div class="field"><label>Category</label><input data-pfield="category" type="text" value="${esc(p.category)}" /></div>
+                <div class="field"><label>Year</label><input data-pfield="year" type="text" value="${esc(p.year)}" /></div>
+                <div class="field"><label>Short Summary</label><input data-pfield="shortDesc" type="text" value="${esc(p.shortDesc)}" /></div>
+              </div>
+              <div class="field"><label>Full Description</label><textarea data-pfield="description">${esc(p.description)}</textarea></div>
+              <div class="field"><label>Key Highlights (one bullet per line)</label><textarea data-phighlights="1">${esc((p.highlights || []).join("\n"))}</textarea></div>
+              <div class="grid-2">
+                <div class="field"><label>Technologies (comma-separated)</label><input data-ptech="1" type="text" value="${esc((p.technologies || []).join(", "))}" /></div>
+                <div class="field"><label>Links (one per line: Label | https://...)</label><textarea data-plinks="1" style="min-height:64px;">${esc(linksStr)}</textarea></div>
+              </div>
+            `;
+
+            card.querySelectorAll("[data-pfield]").forEach((inp) => {
+              inp.addEventListener("input", () => {
+                p[inp.dataset.pfield] = inp.value;
+                if (inp.dataset.pfield === "title") {
+                  p.id = inp.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `project-${idx}`;
+                  card.querySelector("h3").textContent = `${idx + 1}. ${inp.value || "Untitled Project"}`;
+                }
+                saveDraft();
+              });
+            });
+            card.querySelector("[data-phighlights]").addEventListener("input", (e) => {
+              p.highlights = e.target.value.split("\n").map((s) => s.trim()).filter(Boolean);
+              saveDraft();
+            });
+            card.querySelector("[data-ptech]").addEventListener("input", (e) => {
+              p.technologies = e.target.value.split(",").map((s) => s.trim()).filter(Boolean);
+              saveDraft();
+            });
+            card.querySelector("[data-plinks]").addEventListener("input", (e) => {
+              p.links = e.target.value
+                .split("\n")
+                .map((line) => line.split("|").map((s) => s.trim()))
+                .filter((parts) => parts.length >= 2 && parts[1])
+                .map(([label, url]) => ({ label, url }));
+              saveDraft();
+            });
+            card.querySelector(`[data-pupload="${idx}"]`).onchange = (e) => {
+              if (!e.target.files[0]) return;
+              queueFileUpload(e.target.files[0], "assets", (repoPath) => {
+                p.image = repoPath;
+                renderProjects(root);
+              });
+            };
+            card.querySelector(`[data-gupload="${idx}"]`).onchange = (e) => {
+              const files = Array.from(e.target.files || []);
+              if (!files.length) return;
+              let remaining = files.length;
+              files.forEach((file) => {
+                queueFileUpload(file, "assets", (repoPath) => {
+                  p.gallery.push({ src: repoPath, caption: "" });
+                  remaining--;
+                  if (remaining === 0) renderProjects(root);
+                });
+              });
+            };
+            card.querySelector(`[data-gurl="${idx}"]`).onclick = () => {
+              const url = window.prompt("Paste image URL or path (e.g. https://... or assets/photo.jpg):");
+              if (url && url.trim()) {
+                p.gallery.push({ src: url.trim(), caption: "" });
+                saveDraft();
+                renderProjects(root);
+              }
+            };
+            card.querySelectorAll("[data-gcap]").forEach((inp) => {
+              inp.addEventListener("input", () => {
+                const gi = Number(inp.dataset.gcap);
+                const cur = typeof p.gallery[gi] === "string" ? { src: p.gallery[gi], caption: "" } : p.gallery[gi];
+                p.gallery[gi] = { src: cur.src, caption: inp.value };
+                saveDraft();
+              });
+            });
+            card.querySelectorAll("[data-gcover]").forEach((btn) => {
+              btn.onclick = () => {
+                const gi = Number(btn.dataset.gcover);
+                const cur = typeof p.gallery[gi] === "string" ? p.gallery[gi] : p.gallery[gi].src;
+                p.image = cur;
+                saveDraft();
+                renderProjects(root);
+                toast("Updated project cover picture!");
+              };
+            });
+            card.querySelectorAll("[data-gdel]").forEach((btn) => {
+              btn.onclick = () => {
+                p.gallery.splice(Number(btn.dataset.gdel), 1);
+                saveDraft();
+                renderProjects(root);
+              };
+            });
+
+            container.appendChild(card);
+          });
+
+          $("btn-add-proj").onclick = () => {
+            list.unshift({
+              id: "new-project-" + Date.now(),
+              category: "Engineering Project",
+              title: "New Project",
+              year: "2026",
+              image: "assets/project-algae-ai.png",
+              gallery: [],
+              shortDesc: "Short one-line summary of what you built.",
+              description: "Detailed overview of your engineering or software project.",
+              highlights: ["Key outcome or technical contribution."],
+              technologies: ["Python"],
+              links: [],
+            });
+            saveDraft();
+            renderProjects(root);
+          };
+          root.querySelectorAll("[data-del-proj]").forEach((b) => {
+            b.onclick = () => { list.splice(Number(b.dataset.delProj), 1); saveDraft(); renderProjects(root); };
+          });
+          root.querySelectorAll("[data-move-up]").forEach((b) => {
+            b.onclick = () => { const i = Number(b.dataset.moveUp); [list[i-1], list[i]] = [list[i], list[i-1]]; saveDraft(); renderProjects(root); };
+          });
+          root.querySelectorAll("[data-move-down]").forEach((b) => {
+            b.onclick = () => { const i = Number(b.dataset.moveDown); [list[i+1], list[i]] = [list[i], list[i+1]]; saveDraft(); renderProjects(root); };
+          });
+        }
+
+        function renderSkills(root) {
+          const list = state.data.skills;
+          root.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
+              <div>
+                <h2 class="panel-title">Technical Skills &amp; Tools</h2>
+                <p class="panel-sub" style="margin-bottom:0;">Group your engineering, lab, software, and analytics skills.</p>
+              </div>
+              <button id="btn-add-skill" class="btn btn-primary" type="button">+ Add Skill Group</button>
+            </div>
+            <div id="skills-list"></div>
+          `;
+          const container = $("skills-list");
+          list.forEach((g, idx) => {
+            const card = document.createElement("div");
+            card.className = "item-card";
+            card.innerHTML = `
+              <div class="item-head">
+                <h3>${esc(g.category || "Skill Group")}</h3>
+                <button class="btn btn-danger btn-sm" data-del-sk="${idx}" type="button">Delete</button>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Category Title</label><input data-sk-cat="1" type="text" value="${esc(g.category)}" /></div>
+                <div class="field"><label>Icon Style</label>
+                  <select data-sk-icon="1">
+                    ${["sparkles","server","layout","palette","users"].map((ic) => `<option value="${ic}" ${g.icon===ic?"selected":""}>${ic}</option>`).join("")}
+                  </select>
+                </div>
+              </div>
+              <div class="field"><label>Skills (comma-separated)</label><textarea data-sk-items="1" style="min-height:66px;">${esc((g.items || []).join(", "))}</textarea></div>
+            `;
+            card.querySelector("[data-sk-cat]").oninput = (e) => { g.category = e.target.value; card.querySelector("h3").textContent = e.target.value; saveDraft(); };
+            card.querySelector("[data-sk-icon]").onchange = (e) => { g.icon = e.target.value; saveDraft(); };
+            card.querySelector("[data-sk-items]").oninput = (e) => { g.items = e.target.value.split(",").map((s) => s.trim()).filter(Boolean); saveDraft(); };
+            container.appendChild(card);
+          });
+          $("btn-add-skill").onclick = () => {
+            list.push({ category: "New Category", icon: "sparkles", items: ["Skill 1", "Skill 2"] });
+            saveDraft();
+            renderSkills(root);
+          };
+          root.querySelectorAll("[data-del-sk]").forEach((b) => {
+            b.onclick = () => { list.splice(Number(b.dataset.delSk), 1); saveDraft(); renderSkills(root); };
+          });
+        }
+
+        function renderFun(root) {
+          const f = state.data.fun;
+          root.innerHTML = `
+            <h2 class="panel-title">Fun, Leadership &amp; Highlights</h2>
+            <p class="panel-sub">Edit the story, photo, and highlight cards shown in the Fun section.</p>
+            <div class="upload-box">
+              <img id="prev-fun" class="upload-thumb" src="${esc(f.image.startsWith('data:') ? f.image : '../' + f.image)}" alt="Fun preview" />
+              <div style="flex:1;"><div style="font-size:0.84rem; font-weight:700;">Feature Photo</div><div class="hint">${esc(f.image)}</div></div>
+              <input id="up-fun" type="file" accept="image/*" />
+            </div>
+            <div class="field"><label>Heading</label><input id="fun-title" type="text" value="${esc(f.title)}" /></div>
+            <div class="field"><label>Subtitle</label><input id="fun-sub" type="text" value="${esc(f.subtitle)}" /></div>
+            <div class="field"><label>Story Paragraph</label><textarea id="fun-story">${esc(f.story)}</textarea></div>
+            <div class="field"><label>Highlight Pills (one per line)</label><textarea id="fun-hl">${esc((f.highlights || []).join("\n"))}</textarea></div>
+          `;
+          $("fun-title").oninput = (e) => { f.title = e.target.value; saveDraft(); };
+          $("fun-sub").oninput = (e) => { f.subtitle = e.target.value; saveDraft(); };
+          $("fun-story").oninput = (e) => { f.story = e.target.value; saveDraft(); };
+          $("fun-hl").oninput = (e) => { f.highlights = e.target.value.split("\n").map((s) => s.trim()).filter(Boolean); saveDraft(); };
+          $("up-fun").onchange = (e) => {
+            if (!e.target.files[0]) return;
+            queueFileUpload(e.target.files[0], "assets", (repoPath, previewUrl) => {
+              f.image = repoPath;
+              $("prev-fun").src = previewUrl;
+            });
+          };
+        }
+
+        function renderContact(root) {
+          const c = state.data.contact;
+          const ref = c.reference || (c.reference = { name: "", title: "", institution: "", address: "" });
+          const socialsText = (c.socials || []).map((s) => `${s.name} | ${s.handle} | ${s.url}`).join("\n");
+          root.innerHTML = `
+            <h2 class="panel-title">Contact, Social Links &amp; Reference</h2>
+            <p class="panel-sub">Keep your email, phone, social links, and academic reference up to date.</p>
+            <div class="grid-2">
+              <div class="field"><label>Email</label><input id="c-email" type="email" value="${esc(c.email)}" /></div>
+              <div class="field"><label>Phone</label><input id="c-phone" type="text" value="${esc(c.phone)}" /></div>
+              <div class="field"><label>Location</label><input id="c-loc" type="text" value="${esc(c.location)}" /></div>
+              <div class="field"><label>Credential / Response Subtitle</label><input id="c-resp" type="text" value="${esc(c.responseTime)}" /></div>
+            </div>
+            <div class="field">
+              <label>Social Links (one per line: Name | Display Handle | URL)</label>
+              <textarea id="c-socials" style="min-height:105px;">${esc(socialsText)}</textarea>
+            </div>
+            <div class="item-card">
+              <h3 style="margin:0 0 12px; font-size:0.95rem;">Academic Reference</h3>
+              <div class="grid-2">
+                <div class="field"><label>Referee Name</label><input id="ref-name" type="text" value="${esc(ref.name)}" /></div>
+                <div class="field"><label>Title / Role</label><input id="ref-title" type="text" value="${esc(ref.title)}" /></div>
+              </div>
+              <div class="field"><label>Institution</label><input id="ref-inst" type="text" value="${esc(ref.institution)}" /></div>
+              <div class="field" style="margin-bottom:0;"><label>Address</label><input id="ref-addr" type="text" value="${esc(ref.address)}" /></div>
+            </div>
+          `;
+          $("c-email").oninput = (e) => { c.email = e.target.value; saveDraft(); };
+          $("c-phone").oninput = (e) => { c.phone = e.target.value; saveDraft(); };
+          $("c-loc").oninput = (e) => { c.location = e.target.value; saveDraft(); };
+          $("c-resp").oninput = (e) => { c.responseTime = e.target.value; saveDraft(); };
+          $("c-socials").oninput = (e) => {
+            c.socials = e.target.value
+              .split("\n")
+              .map((line) => line.split("|").map((x) => x.trim()))
+              .filter((p) => p.length >= 3 && p[2])
+              .map(([name, handle, url]) => ({ name, handle, url }));
+            saveDraft();
+          };
+          $("ref-name").oninput = (e) => { ref.name = e.target.value; saveDraft(); };
+          $("ref-title").oninput = (e) => { ref.title = e.target.value; saveDraft(); };
+          $("ref-inst").oninput = (e) => { ref.institution = e.target.value; saveDraft(); };
+          $("ref-addr").oninput = (e) => { ref.address = e.target.value; saveDraft(); };
+        }
+
+        function renderResume(root) {
+          const r = state.data.resume;
+          root.innerHTML = `
+            <h2 class="panel-title">CV, Experience, Education &amp; Certifications</h2>
+            <p class="panel-sub">Update work history, leadership roles, degrees, certifications, and languages.</p>
+            <div class="field"><label>CV Top Summary</label><textarea id="r-sum">${esc(r.summary)}</textarea></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin:18px 0 10px;">
+              <h3 style="margin:0; font-size:0.96rem;">Work Experience</h3>
+              <button id="btn-add-exp" class="btn btn-sm" type="button">+ Add Role</button>
+            </div>
+            <div id="exp-list"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin:18px 0 10px;">
+              <h3 style="margin:0; font-size:0.96rem;">Leadership &amp; Extracurricular</h3>
+              <button id="btn-add-lead" class="btn btn-sm" type="button">+ Add Leadership</button>
+            </div>
+            <div id="lead-list"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin:18px 0 10px;">
+              <h3 style="margin:0; font-size:0.96rem;">Education</h3>
+              <button id="btn-add-edu" class="btn btn-sm" type="button">+ Add Education</button>
+            </div>
+            <div id="edu-list"></div>
+
+            <div class="field" style="margin-top:18px;">
+              <label>Achievements &amp; Certifications (one per line)</label>
+              <textarea id="r-certs" style="min-height:130px;">${esc((r.certifications || []).join("\n"))}</textarea>
+            </div>
+            <div class="field">
+              <label>Languages (one per line: Language | Level)</label>
+              <textarea id="r-langs" style="min-height:70px;">${esc((r.languages || []).map((l) => `${l.name} | ${l.level}`).join("\n"))}</textarea>
+            </div>
+          `;
+
+          $("r-sum").oninput = (e) => { r.summary = e.target.value; saveDraft(); };
+          $("r-certs").oninput = (e) => { r.certifications = e.target.value.split("\n").map((s) => s.trim()).filter(Boolean); saveDraft(); };
+          $("r-langs").oninput = (e) => {
+            r.languages = e.target.value
+              .split("\n")
+              .map((line) => line.split("|").map((x) => x.trim()))
+              .filter((p) => p[0])
+              .map(([name, level]) => ({ name, level: level || "" }));
+            saveDraft();
+          };
+
+          // Experience items
+          const expBox = $("exp-list");
+          r.experience.forEach((item, idx) => {
+            const d = document.createElement("div");
+            d.className = "item-card";
+            d.innerHTML = `
+              <div class="item-head"><h3>${esc(item.role)}</h3><button class="btn btn-danger btn-sm" data-del-exp="${idx}" type="button">Delete</button></div>
+              <div class="grid-2">
+                <div class="field"><label>Role</label><input data-ef="role" type="text" value="${esc(item.role)}" /></div>
+                <div class="field"><label>Period</label><input data-ef="period" type="text" value="${esc(item.period)}" /></div>
+              </div>
+              <div class="field"><label>Company</label><input data-ef="company" type="text" value="${esc(item.company)}" /></div>
+              <div class="field" style="margin-bottom:0;"><label>Details</label><textarea data-ef="details">${esc(item.details)}</textarea></div>
+            `;
+            d.querySelectorAll("[data-ef]").forEach((i) => i.addEventListener("input", () => { item[i.dataset.ef] = i.value; saveDraft(); }));
+            expBox.appendChild(d);
+          });
+
+          // Leadership items
+          const leadBox = $("lead-list");
+          (r.leadership || []).forEach((item, idx) => {
+            const d = document.createElement("div");
+            d.className = "item-card";
+            d.innerHTML = `
+              <div class="item-head"><h3>${esc(item.role)}</h3><button class="btn btn-danger btn-sm" data-del-lead="${idx}" type="button">Delete</button></div>
+              <div class="grid-2">
+                <div class="field"><label>Role</label><input data-lf="role" type="text" value="${esc(item.role)}" /></div>
+                <div class="field"><label>Period</label><input data-lf="period" type="text" value="${esc(item.period)}" /></div>
+              </div>
+              <div class="field"><label>Organization</label><input data-lf="organization" type="text" value="${esc(item.organization)}" /></div>
+              <div class="field" style="margin-bottom:0;"><label>Details</label><textarea data-lf="details">${esc(item.details)}</textarea></div>
+            `;
+            d.querySelectorAll("[data-lf]").forEach((i) => i.addEventListener("input", () => { item[i.dataset.lf] = i.value; saveDraft(); }));
+            leadBox.appendChild(d);
+          });
+
+          // Education items
+          const eduBox = $("edu-list");
+          r.education.forEach((item, idx) => {
+            const d = document.createElement("div");
+            d.className = "item-card";
+            d.innerHTML = `
+              <div class="item-head"><h3>${esc(item.degree)}</h3><button class="btn btn-danger btn-sm" data-del-edu="${idx}" type="button">Delete</button></div>
+              <div class="grid-2">
+                <div class="field"><label>Degree / Program</label><input data-edf="degree" type="text" value="${esc(item.degree)}" /></div>
+                <div class="field"><label>Period</label><input data-edf="period" type="text" value="${esc(item.period)}" /></div>
+              </div>
+              <div class="field" style="margin-bottom:0;"><label>Institution</label><input data-edf="school" type="text" value="${esc(item.school)}" /></div>
+            `;
+            d.querySelectorAll("[data-edf]").forEach((i) => i.addEventListener("input", () => { item[i.dataset.edf] = i.value; saveDraft(); }));
+            eduBox.appendChild(d);
+          });
+
+          $("btn-add-exp").onclick = () => { r.experience.unshift({ role: "New Role", company: "Company", period: "2026", details: "" }); saveDraft(); renderResume(root); };
+          $("btn-add-lead").onclick = () => { r.leadership.unshift({ role: "Role", organization: "Organization", period: "2026", details: "" }); saveDraft(); renderResume(root); };
+          $("btn-add-edu").onclick = () => { r.education.unshift({ degree: "Degree", school: "Institution", period: "2026" }); saveDraft(); renderResume(root); };
+          root.querySelectorAll("[data-del-exp]").forEach((b) => b.onclick = () => { r.experience.splice(Number(b.dataset.delExp), 1); saveDraft(); renderResume(root); });
+          root.querySelectorAll("[data-del-lead]").forEach((b) => b.onclick = () => { r.leadership.splice(Number(b.dataset.delLead), 1); saveDraft(); renderResume(root); });
+          root.querySelectorAll("[data-del-edu]").forEach((b) => b.onclick = () => { r.education.splice(Number(b.dataset.delEdu), 1); saveDraft(); renderResume(root); });
+        }
+
+        function renderConnection(root) {
+          root.innerHTML = `
+            <h2 class="panel-title">GitHub Owner Admin Connection</h2>
+            <p class="panel-sub">Connect your GitHub repository so clicking <strong>Publish Live</strong> commits directly to GitHub Pages with zero coding.</p>
+            <div class="grid-2">
+              <div class="field"><label>GitHub Owner</label><input id="sc-owner" type="text" value="${esc(state.conn.owner)}" /></div>
+              <div class="field"><label>Repository</label><input id="sc-repo" type="text" value="${esc(state.conn.repo)}" /></div>
+              <div class="field"><label>Branch</label><input id="sc-branch" type="text" value="${esc(state.conn.branch)}" /></div>
+              <div class="field"><label>Personal Access Token (Fine-Grained)</label><input id="sc-token" type="password" value="${esc(state.conn.token)}" placeholder="github_pat_..." /></div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="sc-verify" class="btn btn-primary" type="button">Verify &amp; Save Connection</button>
+              <button id="sc-reset-draft" class="btn" type="button">Reset Draft to Live Site</button>
+              <a class="btn" href="../cms/index.html">Open Sveltia CMS ↗</a>
+            </div>
+          `;
+          $("sc-verify").onclick = async () => {
+            try {
+              await verifyGitHubOwner($("sc-owner").value.trim(), $("sc-repo").value.trim(), $("sc-branch").value.trim(), $("sc-token").value.trim());
+              showStudio();
+              toast(`Connected as @${state.conn.user}!`);
+            } catch (err) {
+              toast(err.message);
+            }
+          };
+          $("sc-reset-draft").onclick = async () => {
+            localStorage.removeItem(STORAGE_DRAFT);
+            await loadInitialData();
+            toast("Draft reset to live portfolio-data.json");
+            renderTab();
+          };
+        }
+
+        /* ---------- Boot ---------- */
+        async function boot() {
+          await loadInitialData();
+
+          // Restore saved owner connection if present
+          try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_CONN) || "null");
+            if (saved && saved.token && saved.verified) {
+              state.conn = saved;
+              showStudio();
+            }
+          } catch {}
+
+          $("btn-connect-gh").onclick = async () => {
+            const errBox = $("gate-error");
+            errBox.style.display = "none";
+            const owner = $("gh-owner").value.trim();
+            const repo = $("gh-repo").value.trim();
+            const branch = $("gh-branch").value.trim() || "main";
+            const token = $("gh-token").value.trim();
+            if (!owner || !repo || !token) {
+              errBox.textContent = "Please enter your GitHub username, repository name, and personal access token.";
+              errBox.style.display = "block";
+              return;
+            }
+            $("btn-connect-gh").disabled = true;
+            $("btn-connect-gh").textContent = "Verifying owner access...";
+            try {
+              await verifyGitHubOwner(owner, repo, branch, token);
+              showStudio();
+              toast(`Verified owner @${state.conn.user}!`);
+            } catch (err) {
+              errBox.textContent = err.message;
+              errBox.style.display = "block";
+            } finally {
+              $("btn-connect-gh").disabled = false;
+              $("btn-connect-gh").textContent = "Connect & Verify Owner";
+            }
+          };
+
+          $("btn-local-mode").onclick = () => {
+            state.conn.verified = false;
+            showStudio();
+            toast("Opened in Local Draft Mode");
+          };
+
+          document.querySelectorAll(".nav-btn").forEach((b) => {
+            b.onclick = () => { state.tab = b.dataset.tab; renderTab(); };
+          });
+
+          $("btn-publish-live").onclick = publishLive;
+          $("btn-export-json").onclick = () => {
+            const blob = new Blob([JSON.stringify(state.data, null, 2) + "\n"], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "portfolio-data.json";
+            a.click();
+            URL.revokeObjectURL(url);
+            toast("Downloaded portfolio-data.json");
+          };
+          $("btn-disconnect").onclick = () => {
+            localStorage.removeItem(STORAGE_CONN);
+            state.conn.token = "";
+            state.conn.verified = false;
+            $("studio-app").classList.add("hidden");
+            $("auth-gate").classList.remove("hidden");
+            $("gh-token").value = "";
+            toast("Admin locked & token cleared from browser.");
+          };
+        }
+
+        document.addEventListener("DOMContentLoaded", boot);
+      })();
+    </script>
+  </body>
 </html>
