@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Syarif Osa Reshky Bin Resmin | Chemical Process Engineer &amp; Bioprocess AI Researcher</title>
-  <meta name="description" content="Interactive 3D water-pool portfolio of Syarif Osa Reshky Bin Resmin — BEM Graduate Engineer, Chemical Process Engineer & PhD Researcher at MJIIT, UTM Kuala Lumpur." />
+  <meta name="description" content="Interactive 3D water-pool portfolio of Syarif Osa Reshky Bin Resmin — BEM Graduate Engineer (G1271221A), Chemical Process Engineer &amp; Researcher at UTM Kuala Lumpur." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,20 +16,34 @@
   <script defer src="script.js"></script>
 </head>
 <body>
-  <!-- Minimal Top Bar (matches kiabai.me header) -->
   <header class="topbar">
     <button type="button" id="home-btn" class="brand-logo" aria-label="Return to pool view" title="Return to Pool">
       <span class="pixel-mark">SR.</span>
     </button>
 
     <div class="topbar-center mono">
-      <span class="bem-pill">BEM Graduate Engineer · Kuala Lumpur</span>
+      <span class="bem-pill" id="bem-pill">BEM Graduate Engineer · G1271221A · Kuala Lumpur</span>
     </div>
 
     <div class="topbar-actions">
+      <div class="music-controls" role="group" aria-label="Background music controls">
+        <button type="button" id="music-play" class="pill-btn mono" aria-label="Play background music">▶ PLAY</button>
+        <button type="button" id="music-stop" class="pill-btn mono" aria-label="Stop background music" disabled>■ STOP</button>
+        <input
+          type="range"
+          id="music-vol"
+          class="vol-slider"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.25"
+          aria-label="Background music volume"
+          title="Volume"
+        />
+      </div>
       <button type="button" id="jobs-btn" class="pill-btn mono" aria-expanded="false">
         <span>ALL JOBS</span>
-        <span class="count-badge" id="jobs-count">4</span>
+        <span class="count-badge" id="jobs-count">5</span>
       </button>
       <button type="button" id="theme-toggle" class="theme-switch" aria-label="Toggle dark and light theme" title="Toggle theme">
         <span class="switch-thumb" id="theme-icon">☾</span>
@@ -37,9 +51,9 @@
     </div>
   </header>
 
-  <!-- Main Workspace: Case Study Stage (hidden in pool mode) + Framed Swimming Pool -->
+  <audio id="bg-music" src="./assets/ambient.mp3" loop preload="metadata"></audio>
+
   <main class="workspace" id="workspace">
-    <!-- Left Case-Study Stage (appears when clicking About or any Project float) -->
     <section class="case-stage" id="case-stage" aria-hidden="true">
       <div class="case-sidebar">
         <button type="button" id="back-to-pool" class="back-pool-btn mono">← POOL</button>
@@ -49,26 +63,19 @@
       <div class="case-content" id="case-content"></div>
     </section>
 
-    <!-- Framed Interactive Swimming Pool -->
     <section class="pool-frame" id="pool-frame" aria-label="Interactive Bioprocess Water Pool">
       <canvas id="gl" class="pool-canvas"></canvas>
 
-      <!-- Floating Objects Layer (positioned in pool coordinates, shrinks into right dock in case mode) -->
       <div class="pool-objects" id="pool-objects">
-        <!-- Top-Left: Avatar / About -->
-        <button type="button" class="pool-item item-about" data-item="about" style="--x: 11%; --y: 23%; --delay: 0s;">
+        <button type="button" class="pool-item item-about" data-item="about" style="--x: 12%; --y: 23%; --delay: 0s;">
           <div class="float-art avatar-art">
             <svg viewBox="0 0 120 130" fill="none" aria-hidden="true">
               <ellipse cx="60" cy="122" rx="28" ry="6" fill="rgba(0,0,0,0.35)"/>
-              <!-- Jacket & Shirt -->
               <rect x="34" y="70" width="52" height="44" rx="16" fill="#1E293B"/>
               <path d="M52 70H68V114H52V70Z" fill="#F8FAFC"/>
               <path d="M57 74H63V102L60 107L57 102V74Z" fill="#10B981"/>
-              <!-- Head -->
               <rect x="32" y="20" width="56" height="52" rx="24" fill="#F3C6A5"/>
-              <!-- Hair -->
               <path d="M28 42C28 20 42 12 60 12C78 12 92 20 92 42C86 32 76 28 60 30C44 28 34 32 28 42Z" fill="#0F172A"/>
-              <!-- Glasses & Eyes -->
               <rect x="39" y="42" width="17" height="12" rx="4" stroke="#0F172A" stroke-width="2.5" fill="rgba(255,255,255,0.2)"/>
               <rect x="64" y="42" width="17" height="12" rx="4" stroke="#0F172A" stroke-width="2.5" fill="rgba(255,255,255,0.2)"/>
               <line x1="56" y1="47" x2="64" y2="47" stroke="#0F172A" stroke-width="2.5"/>
@@ -80,18 +87,14 @@
           <span class="item-label">About</span>
         </button>
 
-        <!-- Hover Preview Card for About (matches Screenshot 3) -->
         <div class="about-peek" id="about-peek" aria-hidden="true">
-          <div class="peek-avatar">
-            <span class="mono">SOR</span>
-          </div>
+          <div class="peek-avatar"><span class="mono">SOR</span></div>
           <div class="peek-meta">
-            <strong>About</strong>
-            <span class="mono">WHO I AM</span>
+            <strong>Syarif Osa</strong>
+            <span class="mono">G1271221A</span>
           </div>
         </div>
 
-        <!-- Top-Right: Cloud / Say Hi -->
         <button type="button" class="pool-item item-sayhi" data-item="sayhi" style="--x: 86%; --y: 22%; --delay: 0.7s;">
           <div class="float-art cloud-art">
             <svg viewBox="0 0 130 90" fill="none" aria-hidden="true">
@@ -112,79 +115,23 @@
           <span class="item-label">Say hi</span>
         </button>
 
-        <!-- "Leave a line on the water..." Floating Input (matches Screenshot 1) -->
         <form class="water-message-bar" id="water-message-bar" aria-hidden="true">
           <input type="text" id="water-message-input" maxlength="42" placeholder="Leave a line on the water..." autocomplete="off" />
           <button type="submit">Send</button>
         </form>
-
-        <!-- Bottom Row: 4 Floating App Tiles -->
-        <button type="button" class="pool-item item-app" data-item="algaeai" style="--x: 34%; --y: 77%; --delay: 0.3s;">
-          <div class="app-tile tile-dark">
-            <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
-              <circle cx="40" cy="40" r="22" stroke="#10B981" stroke-width="4"/>
-              <circle cx="40" cy="40" r="10" stroke="#34D399" stroke-width="3"/>
-              <line x1="40" y1="10" x2="40" y2="24" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
-              <line x1="40" y1="56" x2="40" y2="70" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
-              <line x1="10" y1="40" x2="24" y2="40" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
-              <line x1="56" y1="40" x2="70" y2="40" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
-              <circle cx="40" cy="40" r="3" fill="#ECFDF5"/>
-            </svg>
-          </div>
-          <span class="item-label">Smart Culture AI</span>
-        </button>
-
-        <button type="button" class="pool-item item-app" data-item="dashboard" style="--x: 52%; --y: 77%; --delay: 1.1s;">
-          <div class="app-tile tile-teal">
-            <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
-              <rect x="16" y="22" width="48" height="40" rx="12" fill="#0F172A"/>
-              <rect x="22" y="28" width="36" height="22" rx="6" fill="#022C22"/>
-              <path d="M27 43L35 36L42 40L52 31" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="52" cy="31" r="3" fill="#34D399"/>
-              <rect x="30" y="54" width="20" height="4" rx="2" fill="#38BDF8"/>
-            </svg>
-          </div>
-          <span class="item-label">Bioreactor Dash</span>
-        </button>
-
-        <button type="button" class="pool-item item-app" data-item="desmodesmus" style="--x: 68%; --y: 77%; --delay: 0.6s;">
-          <div class="app-tile tile-vortex">
-            <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
-              <circle cx="40" cy="40" r="24" stroke="#2DD4BF" stroke-width="3" stroke-dasharray="6 4"/>
-              <circle cx="40" cy="40" r="16" stroke="#10B981" stroke-width="3.5" stroke-dasharray="10 5"/>
-              <circle cx="40" cy="40" r="8" fill="#059669"/>
-              <circle cx="37" cy="37" r="2.5" fill="#A7F3D0"/>
-            </svg>
-          </div>
-          <span class="item-label">Desmodesmus PhD</span>
-        </button>
-
-        <button type="button" class="pool-item item-app" data-item="dormbrew" style="--x: 86%; --y: 77%; --delay: 1.4s;">
-          <div class="app-tile tile-amber">
-            <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
-              <path d="M24 30H52V52C52 58.6 46.6 64 40 64H36C29.4 64 24 58.6 24 52V30Z" fill="#78350F"/>
-              <path d="M52 35H58C61.3 35 64 37.7 64 41V46C64 49.3 61.3 52 58 52H52" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round"/>
-              <path d="M31 21C31 17 34 16 34 13" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
-              <path d="M43 21C43 17 46 16 46 13" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
-              <ellipse cx="38" cy="30" rx="14" ry="4" fill="#D97706"/>
-            </svg>
-          </div>
-          <span class="item-label">DormBrew.co</span>
-        </button>
       </div>
     </section>
   </main>
 
-  <!-- Searchable "All Jobs / Work Log" Drawer -->
   <aside class="jobs-drawer" id="jobs-drawer" aria-label="Completed Jobs and Projects">
     <div class="jobs-drawer-head">
       <div>
         <strong class="mono">ALL JOBS &amp; WORK LOG</strong>
-        <p>Everything I’ve built &amp; delivered</p>
+        <p>Experience, projects &amp; milestones</p>
       </div>
       <button type="button" id="jobs-close" class="pill-btn mono">✕</button>
     </div>
-    <input type="text" id="jobs-search" placeholder="Search jobs (AI, Excel, UTM, Live)..." />
+    <input type="text" id="jobs-search" placeholder="Search role, GHS, Arduino, UTM, McCafe..." />
     <ul class="jobs-list" id="jobs-list"></ul>
   </aside>
 </body>
