@@ -10,11 +10,11 @@
     "bemReg": "BEM Graduate Engineer (Chemical) • G1271221A",
     "availability": "Open to Graduate Chemical & Process Engineer roles",
     "avatar": "assets/memoji-avatar.png",
-    "portrait": "assets/profile-portrait.png",
+    "portrait": "assets/ChatGPT_Image_Nov_27__2026__09_48_29_PM.png",
     "cvUrl": "assets/SYARIF_OSA_RESHKY_BIN_RESMIN_CV_2026.pdf",
     "cvFilename": "SYARIF_OSA_RESHKY_BIN_RESMIN_CV_2026.pdf",
     "tagline": "Chemical Process Engineering (Hons) graduate from Universiti Teknologi Malaysia (UTMKL) combining chemical operations, GHS compliance, Arduino UV sensing, AI-driven bioprocess optimization, and full-stack data dashboards.",
-    "bio": "Chemical Process Engineering graduate from Universiti Teknologi Malaysia (UTM / MJIIT) with practical industrial experience in chemical preparation, solution dilution (C1V1 = C2V2), GHS chemical labelling, and technical documentation. Experienced in engineering project development—including Arduino-based UV sensing systems for airborne polymer microplastics, AI-driven algae biomass optimization, and real-time Python/web dashboards. Seeking an entry-level Graduate Chemical Engineer or Graduate Process Engineer position to contribute to engineering operations, technical problem-solving, and process improvement.",
+    "bio": "I am a Chemical Process Engineering graduate from Universiti Teknologi Malaysia (MJIIT, UTM) and a BEM-registered Graduate Engineer, actively open to entry-level engineering roles across chemical, process, manufacturing, quality, and operations environments.\n\nMy background combines core process engineering fundamentals, hands-on industrial practice, and digital engineering. During my final-year plant design project, I gained end-to-end exposure to the plant design process, including mass balance calculations and process simulation using Honeywell UniSim. On the industrial and lab side, I bring practical experience in chemical preparation, solution dilution, GHS-compliant chemical labelling, and technical documentation. On the systems and R&D side, I have built end-to-end engineering projects—including an Arduino-based UV sensing system for detecting airborne polymer microplastics, AI-driven microalgae biomass optimization models, and real-time Python and web-based monitoring dashboards.\n\nWhether stepping into a Graduate Chemical Engineer, Graduate Process Engineer, or related technical role, I am eager to contribute to safe engineering operations, data-driven problem-solving, and continuous process improvement. Let’s connect if you have an opportunity or project where my skills can add value.",
     "tags": [
       "Chemical Process Eng.",
       "BEM G1271221A",
@@ -25,6 +25,37 @@
     ]
   },
   "projects": [
+    {
+      "id": "uv-microplastic-sensor",
+      "category": "Final Year Project • UTMKL",
+      "title": "UV Microplastic Sensor",
+      "year": "2025",
+      "image": "assets/project-uv-sensor.png",
+      "shortDesc": "Arduino UNO R4 WiFi UV-LED & photodiode optical sensing system (285–320 nm) for airborne polymer microplastics.",
+      "description": "Wavelength Response of Polymer Microplastic Using Arduino-Based UV Sensor System — designed, assembled, and experimentally evaluated a portable, low-cost sensing platform investigating airborne polymer microplastics as an accessible alternative to conventional laboratory instruments.",
+      "highlights": [
+        "Built an Arduino UNO R4 WiFi sensing unit integrating a PMS5003 particulate matter sensor and MH-Z19B CO₂ sensor for environmental air quality monitoring.",
+        "Developed a UV-LED and photodiode-based optical sensing approach investigating polymer microplastic response across the 285–320 nm wavelength range.",
+        "Implemented wireless sensor data acquisition and experimental testing against polymer microplastic samples.",
+        "Assessed feasibility as a low-cost portable detector and documented comparative validation challenges due to high cost and scarcity of specialized airborne microplastic lab instruments."
+      ],
+      "technologies": [
+        "Arduino UNO R4 WiFi",
+        "UV-LED (285–320 nm)",
+        "Photodiode Sensing",
+        "PMS5003",
+        "MH-Z19B CO₂",
+        "C++",
+        "Wireless DAQ"
+      ],
+      "links": [
+        {
+          "label": "Connect on LinkedIn",
+          "url": "https://www.linkedin.com/in/syarif-osa-reshky-resmin-0688ba11a"
+        }
+      ],
+      "gallery": []
+    },
     {
       "id": "algae-ai-optimization",
       "category": "Research Assistant • UTMKL",
@@ -57,37 +88,37 @@
           "label": "GitHub Profile",
           "url": "https://github.com/alongsyarif-bot"
         }
-      ]
+      ],
+      "gallery": []
     },
     {
-      "id": "uv-microplastic-sensor",
-      "category": "Final Year Project • UTMKL",
-      "title": "UV Microplastic Sensor",
-      "year": "2025",
-      "image": "assets/project-uv-sensor.png",
-      "shortDesc": "Arduino UNO R4 WiFi UV-LED & photodiode optical sensing system (285–320 nm) for airborne polymer microplastics.",
-      "description": "Wavelength Response of Polymer Microplastic Using Arduino-Based UV Sensor System — designed, assembled, and experimentally evaluated a portable, low-cost sensing platform investigating airborne polymer microplastics as an accessible alternative to conventional laboratory instruments.",
+      "id": "dormbrew-system",
+      "category": "Full-Stack Python • POS",
+      "title": "DormBrew Café System",
+      "year": "2026",
+      "image": "assets/project-dormbrew.png",
+      "shortDesc": "Full-stack Flask + Google Sheets café ordering, live queue tracking, cashier POS, and automated recipe inventory deduction.",
+      "description": "An end-to-end campus coffee operations platform built with Python Flask and Google Sheets API (gspread)—connecting public mobile ordering, live queue tracking, walk-in POS counter, recipe-level stock management, and gross profit analytics.",
       "highlights": [
-        "Built an Arduino UNO R4 WiFi sensing unit integrating a PMS5003 particulate matter sensor and MH-Z19B CO₂ sensor for environmental air quality monitoring.",
-        "Developed a UV-LED and photodiode-based optical sensing approach investigating polymer microplastic response across the 285–320 nm wavelength range.",
-        "Implemented wireless sensor data acquisition and experimental testing against polymer microplastic samples.",
-        "Assessed feasibility as a low-cost portable detector and documented comparative validation challenges due to high cost and scarcity of specialized airborne microplastic lab instruments."
+        "Built public customer ordering (/order) with live cart summary, Order ID confirmation, queue estimates, and live order tracking (/track).",
+        "Engineered staff POS counter, automated daily dashboard reset, and password-protected admin controls backed by Google Sheets.",
+        "Implemented recipe-based inventory tracking that automatically deducts ingredients on order completion with low-stock alerts and daily/monthly gross profit reports."
       ],
       "technologies": [
-        "Arduino UNO R4 WiFi",
-        "UV-LED (285–320 nm)",
-        "Photodiode Sensing",
-        "PMS5003",
-        "MH-Z19B CO₂",
-        "C++",
-        "Wireless DAQ"
+        "Python",
+        "Flask",
+        "Google Sheets API",
+        "gspread",
+        "POS & Inventory",
+        "Full-Stack Web"
       ],
       "links": [
         {
-          "label": "Connect on LinkedIn",
-          "url": "https://www.linkedin.com/in/syarif-osa-reshky-resmin-0688ba11a"
+          "label": "GitHub Repo",
+          "url": "https://github.com/alongsyarif-bot/dormbrew-website"
         }
-      ]
+      ],
+      "gallery": []
     },
     {
       "id": "bilik-gerakan-dashboard",
@@ -123,35 +154,8 @@
           "label": "Backend Repo",
           "url": "https://github.com/alongsyarif-bot/bilik-gerakan-backend"
         }
-      ]
-    },
-    {
-      "id": "dormbrew-system",
-      "category": "Full-Stack Python • POS",
-      "title": "DormBrew Café System",
-      "year": "2026",
-      "image": "assets/project-dormbrew.png",
-      "shortDesc": "Full-stack Flask + Google Sheets café ordering, live queue tracking, cashier POS, and automated recipe inventory deduction.",
-      "description": "An end-to-end campus coffee operations platform built with Python Flask and Google Sheets API (gspread)—connecting public mobile ordering, live queue tracking, walk-in POS counter, recipe-level stock management, and gross profit analytics.",
-      "highlights": [
-        "Built public customer ordering (/order) with live cart summary, Order ID confirmation, queue estimates, and live order tracking (/track).",
-        "Engineered staff POS counter, automated daily dashboard reset, and password-protected admin controls backed by Google Sheets.",
-        "Implemented recipe-based inventory tracking that automatically deducts ingredients on order completion with low-stock alerts and daily/monthly gross profit reports."
       ],
-      "technologies": [
-        "Python",
-        "Flask",
-        "Google Sheets API",
-        "gspread",
-        "POS & Inventory",
-        "Full-Stack Web"
-      ],
-      "links": [
-        {
-          "label": "GitHub Repo",
-          "url": "https://github.com/alongsyarif-bot/dormbrew-website"
-        }
-      ]
+      "gallery": []
     },
     {
       "id": "revlogi-chemical-ops",
@@ -179,7 +183,8 @@
           "label": "Connect on LinkedIn",
           "url": "https://www.linkedin.com/in/syarif-osa-reshky-resmin-0688ba11a"
         }
-      ]
+      ],
+      "gallery": []
     },
     {
       "id": "nasic-sustainability",
@@ -206,7 +211,8 @@
           "label": "Connect on LinkedIn",
           "url": "https://www.linkedin.com/in/syarif-osa-reshky-resmin-0688ba11a"
         }
-      ]
+      ],
+      "gallery": []
     }
   ],
   "skills": [
