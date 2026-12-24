@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syarif Osa Reshky Bin Resmin | Chemical Process Engineer &amp; Bioprocess AI Researcher</title>
+  <meta name="description" content="Portfolio of Syarif Osa Reshky Bin Resmin — Registered Graduate Engineer (BEM), Chemical Process Engineer, and PhD Researcher at MJIIT, UTM Kuala Lumpur." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Three.js (0.158.0) & GSAP (3.15.0) via CDN -->
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollToPlugin.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Full-screen GPGPU Water Pool Canvas -->
+  <canvas id="gl" class="pool-canvas" aria-hidden="true"></canvas>
+
+  <!-- Declarative UI Overlay -->
+  <div class="ui-shell">
+    <header class="site-header" id="header">
+      <div class="container nav-container">
+        <a href="#hero" class="brand" data-pool-target="hero">
+          <span class="brand-mark mono">SR</span>
+          <span class="brand-text">Syarif<span class="accent">.eng</span></span>
+        </a>
+
+        <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+          <a href="#about" class="nav-link" data-pool-target="about">About</a>
+          <a href="#projects" class="nav-link" data-pool-target="projects">Projects</a>
+          <a href="#skills" class="nav-link" data-pool-target="skills">Skills</a>
+          <a href="#education" class="nav-link" data-pool-target="education">Education</a>
+          <a href="#contact" class="nav-link" data-pool-target="contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark and light mode">
+            <span class="mono" id="theme-label">SUN</span>
+          </button>
+          <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="mono">MENU</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="pool-stage">
+      <!-- Hero -->
+      <section id="hero" class="hero section" data-camera-x="0" data-camera-z="6.4">
+        <div class="container hero-grid">
+          <div class="hero-copy float-card">
+            <div class="credential-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Registered Graduate Engineer — Board of Engineers Malaysia (BEM)</span>
+            </div>
+            <h1 class="hero-name">Syarif Osa Reshky <span class="nowrap">Bin Resmin</span></h1>
+            <p class="hero-title">Chemical Process Engineer <span class="divider">|</span> Bioprocess &amp; AI Researcher</p>
+            <p class="hero-location mono">Kuala Lumpur, Malaysia</p>
+            <p class="hero-tagline">
+              Bridging chemical process engineering, microalgae bioprocessing, and machine learning to optimize sustainable biomass production.
+            </p>
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary" data-pool-target="projects">View Projects</a>
+              <!-- Place your CV PDF at assets/Syarif_Osa_Reshky_CV.pdf -->
+              <a href="./assets/Syarif_Osa_Reshky_CV.pdf" class="btn btn-secondary" download>Download CV</a>
+              <a href="#contact" class="btn btn-ghost" data-pool-target="contact">Contact Me</a>
+            </div>
+            <div class="social-row">
+              <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="mailto:your.email@example.com">Email</a>
+            </div>
+          </div>
+
+          <aside class="hero-card float-card" aria-label="Research Snapshot">
+            <div class="card-bar mono">pool.uniforms // live</div>
+            <div class="metric-stack">
+              <div class="metric-row"><span>Primary Strain</span><strong class="italic">Desmodesmus maximus</strong></div>
+              <div class="metric-row"><span>Affiliation</span><strong>MJIIT, UTM KL</strong></div>
+              <div class="metric-row"><span>ML Web App</span><a href="https://algaeai.onrender.com/" target="_blank" rel="noopener noreferrer" class="live-link">algaeai.onrender.com</a></div>
+              <div class="metric-row"><span>Quality Systems</span><strong>ISO 9001 · Six Sigma</strong></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="section" data-camera-x="-1.4" data-camera-z="5.8">
+        <div class="container">
+          <div class="section-header float-card">
+            <span class="kicker mono">01 / ABOUT ME</span>
+            <h2>Bioprocess Rigor Meets Applied AI</h2>
+            <p>
+              Chemical Process Engineering graduate, BEM Graduate Engineer, and PhD researcher at the Malaysia-Japan International Institute of Technology (MJIIT), Universiti Teknologi Malaysia (UTM) Kuala Lumpur — focused on <em>Desmodesmus maximus</em> cultivation, process optimization, ISO 9001:2015 / Six Sigma quality systems, and rapid Python ML prototyping.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects + Algae AI Metrics Strip + Filter -->
+      <section id="projects" class="section" data-camera-x="1.4" data-camera-z="5.6">
+        <div class="container">
+          <div class="section-header float-card">
+            <span class="kicker mono">02 / FEATURED PROJECTS</span>
+            <h2>Selected Engineering &amp; Research Work</h2>
+          </div>
+
+          <div class="metrics-strip float-card">
+            <div class="strip-item"><span class="strip-value mono">4</span><span class="strip-label">ML Models (RF, SVR, GB, ANN)</span></div>
+            <div class="strip-item"><span class="strip-value mono">14-Day</span><span class="strip-label">Growth &amp; Harvest Forecast</span></div>
+            <div class="strip-item"><span class="strip-value mono">OD<sub>680</sub></span><span class="strip-label">Triplicate pH, NO₃⁻ &amp; Vol</span></div>
+            <div class="strip-item"><span class="strip-value mono">Multi</span><span class="strip-label">Strains &amp; Pineapple Waste</span></div>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+            <button type="button" class="filter-btn" data-filter="ai">AI &amp; Data</button>
+            <button type="button" class="filter-btn" data-filter="bioprocess">Bioprocess &amp; Research</button>
+            <button type="button" class="filter-btn" data-filter="operations">Operations</button>
+          </div>
+
+          <div class="projects-grid" id="projects-grid">
+            <article class="project-card float-card" data-category="ai bioprocess">
+              <span class="badge mono">LIVE · RENDER</span>
+              <h3>Smart Culture AI</h3>
+              <p>Python ML web app predicting microalgae Dry Cell Weight (DCW) and harvest timing from OD<sub>680</sub>, pH, temperature, nitrate, and volume across strains and pineapple-waste substrates.</p>
+              <a href="https://algaeai.onrender.com/" target="_blank" rel="noopener noreferrer" class="live-link">algaeai.onrender.com →</a>
+            </article>
+
+            <article class="project-card float-card" data-category="ai bioprocess">
+              <span class="badge mono">SHEETS &amp; EXCEL</span>
+              <h3>Automated Bioreactor Growth Tracking Dashboard</h3>
+              <p>Twice-weekly telemetry workbook tracking OD<sub>680</sub>, pH, nitrates, biomass yield, specific growth rates, and remaining solution volume.</p>
+            </article>
+
+            <article class="project-card float-card" data-category="bioprocess">
+              <span class="badge mono">PHD · MJIIT UTM</span>
+              <h3><em>Desmodesmus maximus</em> Cultivation &amp; Harvesting</h3>
+              <p>CO<sub>2</sub> ceramic-diffuser cultivation paired with low-energy settling and siphoning to cut centrifugation power and labor bottlenecks.</p>
+            </article>
+
+            <article class="project-card float-card" data-category="operations">
+              <span class="badge mono">OPERATIONS</span>
+              <h3>DormBrew.co</h3>
+              <p>Proposal, approval, cost control, and evening operations for the student mini-cafe at Kolej Siswa Jaya, UTM KL.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="section" data-camera-x="-0.8" data-camera-z="6.0">
+        <div class="container skills-grid">
+          <div class="skill-card float-card">
+            <h3 class="mono">Chemical &amp; Bioprocess</h3>
+            <p>Bioreactor Monitoring, Microalgae Cultivation, Mass/Energy Optimization, Troubleshooting, Settling &amp; Harvesting</p>
+          </div>
+          <div class="skill-card float-card">
+            <h3 class="mono">Quality &amp; Compliance</h3>
+            <p>ISO 9001:2015 (QMS), Six Sigma (DMAIC), Governance Risk &amp; Compliance (GRC), PDCA</p>
+          </div>
+          <div class="skill-card float-card">
+            <h3 class="mono">Data, AI &amp; Web</h3>
+            <p>Python, Machine Learning Modeling, Google Sheets / Excel Dashboards, GitHub, Render, Rapid Web Prototyping</p>
+          </div>
+          <div class="skill-card float-card">
+            <h3 class="mono">Research &amp; Docs</h3>
+            <p>EndNote, Technical Reporting, Academic Presentations, Statistical Analysis</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education Timeline -->
+      <section id="education" class="section" data-camera-x="0.8" data-camera-z="6.0">
+        <div class="container timeline float-card">
+          <span class="kicker mono">04 / EDUCATION &amp; CERTIFICATIONS</span>
+          <div class="timeline-row"><strong>Ongoing</strong><span>PhD in Chemical / Environmental Engineering Research — MJIIT, UTM Kuala Lumpur</span></div>
+          <div class="timeline-row"><strong>Dec 2026</strong><span>Coursera Certificate — ISO 9000 / ISO 9001:2015, Six Sigma (DMAIC), GRC &amp; Cloud/Digital Transformation</span></div>
+          <div class="timeline-row"><strong>Registered</strong><span>Graduate Engineer — Board of Engineers Malaysia (BEM)</span></div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section" data-camera-x="0" data-camera-z="6.6">
+        <div class="container contact-wrap float-card">
+          <div>
+            <span class="kicker mono">05 / CONTACT</span>
+            <h2>Start a Conversation</h2>
+            <div class="contact-meta mono">
+              <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="mailto:your.email@example.com">Email</a>
+            </div>
+          </div>
+          <form id="contact-form" data-email="your.email@example.com">
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            <textarea id="message" name="message" rows="4" placeholder="Project, research, or engineering role details..." required></textarea>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <p id="form-status" class="form-status mono" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="mono">© <span id="year">2026</span> Syarif Osa Reshky Bin Resmin</span>
+        <div class="footer-links mono">
+          <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:your.email@example.com">Email</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating "All Jobs" Drawer Widget -->
+  <div class="jobs-widget" id="jobs-widget">
+    <button type="button" class="jobs-widget-toggle" id="jobs-widget-toggle" aria-expanded="false">
+      <span class="mono">ALL JOBS</span>
+      <span class="jobs-count mono" id="jobs-count">0</span>
+    </button>
+    <aside class="jobs-widget-panel" id="jobs-widget-panel" aria-label="Completed Jobs Log">
+      <div class="jobs-panel-header">
+        <strong>Completed Work Log</strong>
+        <button type="button" id="jobs-widget-close" class="mono">✕</button>
+      </div>
+      <input type="text" id="jobs-search" placeholder="Filter jobs or status..." />
+      <ul class="jobs-list" id="jobs-list"></ul>
+    </aside>
+  </div>
+</body>
+</html>
