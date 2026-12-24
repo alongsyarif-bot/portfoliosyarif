@@ -154,11 +154,68 @@
 
       .hidden { display: none !important; }
 
+      html, body { overflow-x: hidden; }
+
       @media (max-width: 820px) {
-        .layout { grid-template-columns: 1fr; }
-        .sidebar { position: static; display: flex; overflow-x: auto; }
-        .nav-btn { white-space: nowrap; }
+        .topbar {
+          position: static;
+          padding: 12px 14px;
+          gap: 10px;
+        }
+        .brand h1 { font-size: 0.94rem; }
+        .brand p { font-size: 0.72rem; }
+        .topbar-actions {
+          width: 100%;
+          gap: 6px;
+        }
+        .topbar-actions .btn {
+          padding: 7px 11px;
+          font-size: 0.76rem;
+        }
+        .conn-pill {
+          width: 100%;
+          justify-content: center;
+          font-size: 0.74rem;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+          margin: 12px auto 40px;
+          padding: 0 12px;
+          gap: 12px;
+        }
+        .sidebar {
+          position: static;
+          display: flex;
+          overflow-x: auto;
+          padding: 6px;
+          gap: 6px;
+          -webkit-overflow-scrolling: touch;
+        }
+        .nav-btn {
+          white-space: nowrap;
+          gap: 6px;
+          padding: 8px 11px;
+          font-size: 0.8rem;
+          width: auto;
+          flex-shrink: 0;
+        }
+        .panel {
+          padding: 16px;
+          border-radius: 16px;
+        }
+        .panel-title { font-size: 1.15rem; }
+        .item-card { padding: 14px; }
         .grid-2 { grid-template-columns: 1fr; }
+        .gate-wrap { padding: 14px; }
+        .gate-card { padding: 20px; border-radius: 18px; }
+        .field input[type="text"],
+        .field input[type="email"],
+        .field input[type="password"],
+        .field input[type="url"],
+        .field textarea,
+        .field select {
+          font-size: 16px;
+        }
       }
     </style>
   </head>
